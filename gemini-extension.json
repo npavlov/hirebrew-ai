@@ -1,0 +1,11 @@
+{
+  "name": "hirebrew",
+  "version": "1.0.0",
+  "description": "Search Europe's digital jobs, get résumé matches and track applications from your AI.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "hirebrew": {
+      "httpUrl": "https://hirebrew.io/mcp"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "hirebrew",
+  "version": "1.0.0",
+  "description": "Search Europe's digital jobs, get résumé matches and track applications from your AI.",
+  "author": {
+    "name": "HireBrew",
+    "email": "support@hirebrew.io",
+    "url": "https://hirebrew.io/ai"
+  },
+  "homepage": "https://hirebrew.io/ai",
+  "repository": "https://github.com/npavlov/hirebrew-ai",
+  "license": "MIT",
+  "keywords": [
+    "jobs",
+    "europe",
+    "remote",
+    "career",
+    "mcp",
+    "hirebrew"
+  ]
+}

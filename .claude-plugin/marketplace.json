@@ -1,0 +1,17 @@
+{
+  "name": "hirebrew",
+  "owner": {
+    "name": "HireBrew",
+    "email": "support@hirebrew.io"
+  },
+  "metadata": {
+    "description": "HireBrew plugins for Claude Code: remote MCP server and job-search workflows."
+  },
+  "plugins": [
+    {
+      "name": "hirebrew",
+      "source": "./plugins/hirebrew",
+      "description": "Search Europe's digital jobs, get résumé matches and track applications from your AI."
+    }
+  ]
+}

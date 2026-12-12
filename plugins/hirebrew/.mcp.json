@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hirebrew": {
+      "type": "http",
+      "url": "https://hirebrew.io/mcp"
+    }
+  }
+}
