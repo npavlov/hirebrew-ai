@@ -1,6 +1,6 @@
 ---
 name: hirebrew
-description: Use HireBrew to prepare a digest of new job matches, record a confirmed recruiter update in the job seeker's Tracker, or report on their weekly search.
+description: Use HireBrew to prepare a digest of new job matches, tailor a truthful résumé for a specific job, record a confirmed recruiter update in the job seeker's Tracker, or report on their weekly search.
 ---
 
 # HireBrew
@@ -10,6 +10,7 @@ Use the job seeker's configured HireBrew MCP connection. To connect a client, op
 | Request | Minimum token permissions |
 |---|---|
 | Morning matches for an existing profile | `matching:read` |
+| Tailor a résumé for a job | `resume:read`, `resume:write`. Add `jobs:read` only if searching the catalog first. |
 | Record a recruiter update | `applications:read`, `applications:write`. Add `jobs:read` only if catalog lookup is needed. |
 | Weekly search report | `applications:read` |
 
@@ -21,6 +22,20 @@ Discover the tools on the configured connection. Start each workflow with `get_l
 2. Call `get_matches` with both exact bounds. For example, `{"filters":{"from":["2026-12-09T08:00:00Z"],"to":["2026-12-10T08:00:00Z"],"page":["1"],"page_size":["20"]}}`. Add the selected `search_profile_id` as a one-element string array if supplied. When using the default profile, save the profile ID returned with the first successful page and reuse it on the remaining reads. Keep the bounds fixed for each interval. Read through `has_more` in rank order. The API selects currently available jobs by `first_seen_at` before ranking. Preserve any uncertainty marks separately.
 3. On HTTP 400 `report_period_too_broad`, split that pending interval at a strictly interior microsecond: `[from, mid)` and `[mid, to)`. Page each part, sharing the original captured end, pending checkpoint and delivered-job set. Split again if necessary. Never claim a global ranking across separately ranked parts. When a one-microsecond interval still fails, or a plan or quota prevents completion, retain the pending checkpoint and report the interruption. Correct other validation failures according to their actual message.
 4. Report titles, matching reasons supported by the returned data, and links using the configured site's `/job/<job-id>` address. Deduplicate by catalog job UUID across pages and retries. Collect the pages, then deliver one digest on the requested surface. In chat, keep job lists out of progress updates and include the digest once in the final response. If delivering partial results, retain the delivered IDs for that interval. After an interruption resume the same interval, including replaying pages if needed. Advance the cutoff only after successful delivery. If the server cannot complete the exact interval, say why coverage was interrupted.
+
+## Tailor résumé for a job
+
+1. Call `get_job_gap_context({"job_id":"<job UUID>"})` first. Never guess job requirements, entry IDs, bullet IDs or the candidate's history. If `master` is null, ask the owner to import or save their Master Résumé at `/account/resume?tab=master` (or save structured history they provide with `save_master_resume` after confirming every fact).
+2. Report the honest 3-bucket skill gap breakdown from `gap_report` to the user before editing:
+   - **Matched** (`required_skills_matched`, `optional_skills_matched`): already listed in Master skills.
+   - **Supported in experience** (`required_skills_supported`, `optional_skills_supported`): absent from the skills list, but evidenced verbatim in Master experience or project text — safe to promote into tailored `skills` without fabricating.
+   - **Missing** (`required_skills_missing`, `optional_skills_missing`): zero trace in the Master Résumé. Never invent missing skills, employers, titles, dates, degrees, certifications or metrics; call out language, seniority, work-mode or location gaps honestly.
+3. Apply the **Recruiter-Side Risk Map** and **Six-Second Clarity Gate**:
+   - Resolve the five recruiter doubts using only verified Master facts: core stack proof, seniority scope, domain fit, logistics (location/work mode/languages), and concrete outcomes instead of generic duties.
+   - Make the top third (headline, summary, and top 2–3 bullets of the most relevant roles) immediately prove target role fit, stack, and real impact. Trim unrelated bullets rather than padding.
+4. Follow **Two-tier Voice DNA**: keep résumé summary and bullets crisp, concrete, and free of AI-slop clichés (`leveraged`, `spearheaded`, `synergies`, `results-driven`, `passionate about`, `proven track record`, `cutting-edge`, `orchestrated`, `championed`, `utilized`, `delve`, `tapestry`, `pivotal`). Keep action verbs faithful to the source bullet's actual ownership level. Reserve conversational voice strictly for optional cover letters or outreach drafts.
+5. Call `save_tailored_resume` referencing exact `source_entry_id` and `source_bullet_ids` from `master` (pass `id` to update an existing version from `existing_tailored`, or omit `id` to create a new version). Inspect `warnings` (`stripped_skills`, `invented_metrics`, `verb_drift`, `slop_phrases`); resolve any flagged drift and call `save_tailored_resume` again with the returned `id` until warnings are clear. Present the HireBrew review URL (`links.review`) and direct PDF/DOCX download paths (`links.export_pdf`, `links.export_docx`).
+6. **Adversarial Hiring-Manager Audit (opt-in):** When the user asks for a hiring-manager audit, evaluate every tailored bullet in a concise `keep / cut / rewrite` table followed by an honest *"would I advance this to a screen?"* verdict, strictly bounded by facts already present in the Master Résumé.
 
 ## Recruiter update
 

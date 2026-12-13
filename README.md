@@ -17,6 +17,36 @@ Official plugins, extensions, skills, and MCP registry metadata for **[HireBrew]
 
 Deep link for LM Studio: `lmstudio://add_mcp?name=hirebrew&config=eyJ1cmwiOiJodHRwczovL2hpcmVicmV3LmlvL21jcCJ9`
 
+## HireBrew CLI (`hirebrew`)
+
+Install the standalone HireBrew CLI (macOS / Linux):
+
+```bash
+curl -fsSL https://hirebrew.io/install.sh | sh
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://hirebrew.io/install.ps1 | iex
+```
+
+Homebrew (macOS / Linux):
+
+```bash
+brew tap npavlov/hirebrew-ai https://github.com/npavlov/hirebrew-ai
+brew install npavlov/hirebrew-ai/hirebrew
+```
+
+Then sign in via browser OAuth and start searching:
+
+```bash
+hirebrew login
+hirebrew search --query "senior go" --remote
+```
+
+Self-updates run automatically once per day (disable with `HIREBREW_NO_AUTO_UPDATE=1`) or on demand via `hirebrew update`. Prebuilt archives and SHA-256 checksums live on [GitHub Releases](https://github.com/npavlov/hirebrew-ai/releases/latest).
+
 ## Terminal & CLI setup
 
 ### Claude Code (recommended: plugin + skill)
@@ -71,21 +101,29 @@ Open your assistant's custom MCP connector settings, add `https://hirebrew.io/mc
 | `plugins/hirebrew/` | Claude Code plugin manifest, `.mcp.json`, and the `hirebrew` workflow skill (`SKILL.md`) |
 | `.cursor-plugin/plugin.json` + `mcp.json` | Cursor marketplace plugin manifest and remote MCP configuration |
 | `gemini-extension.json` + `GEMINI.md` | Gemini CLI extension manifest and context instructions |
+| `install.sh` + `install.ps1` | One-line macOS/Linux and Windows installers for `hirebrew` CLI (SHA-256 verified) |
+| `Formula/hirebrew.rb` | Homebrew formula for `hirebrew` CLI releases |
 | `server.json` | Official MCP Registry manifest (`io.hirebrew/jobs`, schema `2025-12-11`) |
 
 ## MCP tools
 
-HireBrew exposes 10 tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP access requires a HireBrew Pro plan (includes a free trial at [hirebrew.io/account/ai](https://hirebrew.io/account/ai)):
+HireBrew exposes 16 tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP access requires a HireBrew Pro plan (includes a free trial at [hirebrew.io/account/ai](https://hirebrew.io/account/ai)):
 
 - `search_jobs` — Search active European, CIS, and remote digital jobs with catalog filters.
 - `get_job` — Read full structured details for one catalog job.
 - `list_companies` — Browse hiring companies with remote and visa-sponsor filters.
+- `get_company` — Read one company profile, visa sponsor registers, and open-job breakdowns.
 - `get_matches` — Rank active jobs matched to your résumé and search profile.
 - `list_applications` — List tracked applications or bookmarks in your Tracker.
 - `get_application` — Read one application's timeline, notes, archived posting, or prep facts.
 - `save_application` — Create, update, bookmark, or remove a tracked application.
 - `add_application_event` — Record stage moves, interviews, messages, tasks, or follow-ups.
 - `get_tracker_stats` — Read funnel statistics, reply rates, and weekly/monthly activity.
+- `get_master_resume` — Read your structured Master Résumé with stable entry and bullet IDs.
+- `save_master_resume` — Create or update your structured Master Résumé.
+- `get_job_gap_context` — Read Master Résumé, job context, 3-bucket gap report, and existing versions in one call.
+- `list_tailored_resumes` — List saved tailored résumé versions, optionally filtered by job or application.
+- `save_tailored_resume` — Create or update a Fact Gate-verified tailored résumé and get review + PDF/DOCX links.
 - `get_limits` — Inspect current plan limits and remaining API quotas.
 
 HireBrew never applies to employers, sends messages on your behalf, or shares your data with third parties.

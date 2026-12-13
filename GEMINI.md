@@ -5,6 +5,7 @@ Use the job seeker's configured HireBrew MCP connection (`https://hirebrew.io/mc
 | Workflow | Minimum permissions |
 |---|---|
 | Morning matches for an existing profile | `matching:read` |
+| Tailor a résumé for a job | `resume:read`, `resume:write` (add `jobs:read` only if searching the catalog first) |
 | Record a recruiter update | `applications:read`, `applications:write` (add `jobs:read` only if catalog lookup is needed) |
 | Weekly search report | `applications:read` |
 
@@ -16,6 +17,13 @@ Start each workflow with `get_limits({})` to inspect remaining minute/hour budge
 2. Call `get_matches` with fixed `from`, `to`, `page`, and `page_size` (each passed as a string array inside `filters`). Pass `search_profile_id` when selected, or reuse the profile ID returned on the first page. Read through `has_more` in rank order and preserve any uncertainty marks separately.
 3. On HTTP 400 `report_period_too_broad`, split `[from, to)` at an interior microsecond into `[from, mid)` and `[mid, to)` and page each part without claiming a global ranking across parts.
 4. Deduplicate by catalog job UUID, link jobs with `https://hirebrew.io/job/<job-id>`, and deliver one consolidated digest with titles and data-backed match reasons. Advance the cutoff only after successful delivery.
+
+## Tailor résumé for a job
+
+1. Call `get_job_gap_context({"job_id":"<job UUID>"})` first to read the Master Résumé (with stable `entry.id`/`bullet.id`), job posting/snapshot, 3-bucket `gap_report`, and existing tailored versions.
+2. Report matched, experience-supported (safe to promote into `skills`), and missing skills honestly — never fabricate skills, employers, dates, degrees, or metrics.
+3. Address recruiter doubts (stack, seniority, domain, logistics, concrete impact) in the top third, avoid AI-slop clichés, and keep action verbs faithful to each source bullet.
+4. Call `save_tailored_resume` with exact `source_entry_id` and `source_bullet_ids`, inspect returned Fact Gate `warnings` (`stripped_skills`, `invented_metrics`, `verb_drift`, `slop_phrases`), fix any drift, and return `links.review`, `links.export_pdf`, and `links.export_docx`. On request, run an adversarial hiring-manager audit (`keep / cut / rewrite` table + screen verdict) bounded strictly by Master facts.
 
 ## Recruiter update
 
