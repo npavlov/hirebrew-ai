@@ -9,17 +9,12 @@ Use the job seeker's configured HireBrew MCP connection. To connect a client, op
 
 | Request | Minimum token permissions |
 |---|---|
-| Saved searches and New today | `saved_searches:read` (explicit opt-in) |
 | Morning matches for an existing profile | `matching:read` |
 | Tailor a résumé for a job | `resume:read`, `resume:write`. Add `jobs:read` only if searching the catalog first. |
 | Record a recruiter update | `applications:read`, `applications:write`. Add `jobs:read` only if catalog lookup is needed. |
 | Weekly search report | `applications:read` |
 
-Discover the tools on the configured connection. Start each workflow with `get_limits({})`. Read the remaining minute/hour budgets. A 429 supplies `retry_after_seconds` or a reset interval. Keep the unfinished request and wait that long before retrying. Surface missing permissions, plan restrictions and missing matching profiles so the owner can resolve them. Deliver results privately, in the user's requested language.
-
-## Saved searches and New today
-
-Call `list_saved_searches` to find the saved filters and schedules. For today's counts, pass the person's local midnight as `today_since` with an RFC 3339 offset. Reuse that timestamp with `get_saved_search` and the returned `id` for up to 10 job previews. The timestamp must be within the past 26 hours. A paused search still has a preview. Treat a null count as unavailable and a capped count as a lower bound. Resolve relative job links against the configured site origin. Only the account owner can change subscriptions or connect a channel in the account.
+Discover the permitted tools on the configured connection with `tools/list`. A 429 supplies `retry_after_seconds` or a reset interval. Keep the unfinished request and wait that long before retrying. Surface missing permissions, plan restrictions and missing matching profiles so the owner can resolve them. Deliver results privately, in the user's requested language.
 
 ## Morning digest
 
@@ -40,7 +35,7 @@ Call `list_saved_searches` to find the saved filters and schedules. For today's 
    - Make the top third (headline, summary, and top 2–3 bullets of the most relevant roles) immediately prove target role fit, stack, and real impact. Trim unrelated bullets rather than padding.
 4. Follow **Two-tier Voice DNA**: keep résumé summary and bullets crisp, concrete, and free of AI-slop clichés (`leveraged`, `spearheaded`, `synergies`, `results-driven`, `passionate about`, `proven track record`, `cutting-edge`, `orchestrated`, `championed`, `utilized`, `delve`, `tapestry`, `pivotal`). Keep action verbs faithful to the source bullet's actual ownership level. Reserve conversational voice strictly for optional cover letters or outreach drafts.
 5. **Language:** write the copy in the posting's language when the Master is in it or lists it, otherwise in English, and pass that as `target_lang`. Name the language and the reason, and offer another one. For another language update the same copy with its `id` and the new `target_lang`: one job keeps one copy unless the person asks for a second. A copy in another language than the Master may also translate the employer, place, institution, degree and field: the same employer and the same degree level, an employer in Latin letters stays. Show the person every entry of the returned `translated_names` as master → copy.
-6. Call `save_tailored_resume` referencing exact `source_entry_id` and `source_bullet_ids` from `master` (omit `id` to create a new version; to update a copy pass its `id` and its latest `updated_at` as `expected_updated_at`). If the update is refused because the person edited the copy, read it with `list_tailored_resumes({"id":"<copy UUID>"})`, keep their edits, apply yours and save with the `updated_at` you have just read. Do the same before you change a copy from an earlier conversation. Inspect `warnings` (`stripped_skills`, `invented_metrics`, `verb_drift`, `slop_phrases`); resolve any flagged drift and call `save_tailored_resume` again with the returned `id` and `updated_at` until warnings are clear. Present the HireBrew review URL (`links.review`) and direct PDF/DOCX download paths (`links.export_pdf`, `links.export_docx`).
+6. Call `save_tailored_resume` referencing exact `source_entry_id` and `source_bullet_ids` from `master` (omit `id` to create a new version; to update a copy pass its `id` and its latest `updated_at` as `expected_updated_at`). If the update is refused because the person edited the copy, read it with `get_tailored_resume({"id":"<copy UUID>"})`, keep their edits, apply yours and save with the `updated_at` you have just read. Do the same before you change a copy from an earlier conversation. Inspect `warnings` (`stripped_skills`, `invented_metrics`, `verb_drift`, `slop_phrases`); resolve any flagged drift and call `save_tailored_resume` again with the returned `id` and `updated_at` until warnings are clear. Present the HireBrew review URL (`links.review`) and direct PDF/DOCX download paths (`links.export_pdf`, `links.export_docx`).
 7. **Adversarial Hiring-Manager Audit (opt-in):** When the user asks for a hiring-manager audit, evaluate every tailored bullet in a concise `keep / cut / rewrite` table followed by an honest *"would I advance this to a screen?"* verdict, strictly bounded by facts already present in the Master Résumé.
 
 ## Recruiter update

@@ -5,21 +5,21 @@
 class Hirebrew < Formula
   desc "Thin terminal client for HireBrew MCP and OAuth 2.1"
   homepage "https://hirebrew.io/ai"
-  version "0.3.0"
+  version "0.4.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/npavlov/hirebrew-ai/releases/download/cli-v0.3.0/hirebrew_0.3.0_darwin_amd64.tar.gz"
-      sha256 "1f6d5a099d9fea18ec6404f0057b2748de7fe5b5912e79fc52134972d6df3e2e"
+      url "https://github.com/npavlov/hirebrew-ai/releases/download/cli-v0.4.0/hirebrew_0.4.0_darwin_amd64.tar.gz"
+      sha256 "a7198d7d01ea0959457070dbff7ef30ceeabb02faeb35a9fe14707f15b065284"
 
       define_method(:install) do
         bin.install "hirebrew"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/npavlov/hirebrew-ai/releases/download/cli-v0.3.0/hirebrew_0.3.0_darwin_arm64.tar.gz"
-      sha256 "28a0b80f836ff363c4ac2ee4bb6358191cd2dec370ac90626bf212eea1a2397f"
+      url "https://github.com/npavlov/hirebrew-ai/releases/download/cli-v0.4.0/hirebrew_0.4.0_darwin_arm64.tar.gz"
+      sha256 "85a6ae5ba5d4bd98038c5916a1e5572e9275cb6effc2b7d72732e296892d1c3f"
 
       define_method(:install) do
         bin.install "hirebrew"
@@ -29,15 +29,15 @@ class Hirebrew < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/npavlov/hirebrew-ai/releases/download/cli-v0.3.0/hirebrew_0.3.0_linux_amd64.tar.gz"
-      sha256 "10734f45bbbf367f4a53c3e0107502bfbd1c829a937b932964da01696d9cc474"
+      url "https://github.com/npavlov/hirebrew-ai/releases/download/cli-v0.4.0/hirebrew_0.4.0_linux_amd64.tar.gz"
+      sha256 "766997f5006acaefa87de726c1c46425b8818b62c286dc73f9384e9d48bf7fea"
       define_method(:install) do
         bin.install "hirebrew"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/npavlov/hirebrew-ai/releases/download/cli-v0.3.0/hirebrew_0.3.0_linux_arm64.tar.gz"
-      sha256 "197770f295189be20b597c898cb3ad8b113359a483f69eb506c30f9c2e772702"
+      url "https://github.com/npavlov/hirebrew-ai/releases/download/cli-v0.4.0/hirebrew_0.4.0_linux_arm64.tar.gz"
+      sha256 "6b6d6af861c09074523725b116bf53738d78b330923717b36ebeb01be68355a0"
       define_method(:install) do
         bin.install "hirebrew"
       end

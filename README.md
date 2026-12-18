@@ -118,26 +118,22 @@ Open your assistant's custom MCP connector settings, add `https://hirebrew.io/mc
 
 ## MCP tools
 
-HireBrew exposes 18 tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP access requires a HireBrew Pro plan (includes a free trial at [hirebrew.io/account/ai](https://hirebrew.io/account/ai)):
+HireBrew exposes 14 tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP access requires a HireBrew Pro plan (includes a free trial at [hirebrew.io/account/ai](https://hirebrew.io/account/ai)):
 
 - `search_jobs` — Search active European, CIS, and remote digital jobs with catalog filters.
 - `get_job` — Read full structured details for one catalog job.
-- `list_companies` — Browse hiring companies with remote and visa-sponsor filters.
-- `get_company` — Read one company profile, visa sponsor registers, and open-job breakdowns.
-- `get_matches` — Rank active jobs matched to your résumé and search profile.
-- `list_saved_searches` — Read saved filters, schedules and optional counts since local midnight with explicit `saved_searches:read` permission.
-- `get_saved_search` — Inspect one saved search and preview up to 10 new jobs with the same permission. Manage alerts in your account.
+- `get_matches` — Read your "For you" job matches ranked against your résumé and search profile.
 - `list_applications` — List tracked applications or bookmarks in your Tracker.
 - `get_application` — Read one application's timeline, notes, archived posting, or prep facts.
 - `save_application` — Create, update, bookmark, or remove a tracked application.
 - `add_application_event` — Record stage moves, interviews, messages, tasks, or follow-ups.
 - `get_tracker_stats` — Read funnel statistics, reply rates, and weekly/monthly activity.
 - `get_master_resume` — Read your structured Master Résumé with stable entry and bullet IDs.
-- `save_master_resume` — Create or update your structured Master Résumé.
+- `save_master_resume` — Create or replace your structured Master Résumé.
 - `get_job_gap_context` — Read Master Résumé, job context, 3-bucket gap report, and existing versions in one call.
-- `list_tailored_resumes` — List saved tailored résumé versions, optionally filtered by job or application, or read one in full by its id.
+- `list_tailored_resumes` — List saved tailored résumé versions, optionally filtered by job or application.
+- `get_tailored_resume` — Read one saved tailored résumé version in full by UUID, including manual edits.
 - `save_tailored_resume` — Create or update a Fact Gate-verified tailored résumé and get review + PDF/DOCX links.
-- `get_limits` — Inspect current plan limits and remaining API quotas.
 
 HireBrew never applies to employers, sends messages on your behalf, or shares your data with third parties.
 

@@ -9,7 +9,7 @@ Use the job seeker's configured HireBrew MCP connection (`https://hirebrew.io/mc
 | Record a recruiter update | `applications:read`, `applications:write` (add `jobs:read` only if catalog lookup is needed) |
 | Weekly search report | `applications:read` |
 
-Start each workflow with `get_limits({})` to inspect remaining minute/hour budgets (spends no API unit). On HTTP 429, respect `retry_after_seconds` or the reset window before retrying. Surface missing permissions, plan restrictions, and missing matching profiles so the user can resolve them. Deliver results privately in the user's requested language.
+Discover the permitted tools on the configured connection with `tools/list`. On HTTP 429, respect `retry_after_seconds` or the reset window before retrying. Surface missing permissions, plan restrictions, and missing matching profiles so the user can resolve them. Deliver results privately in the user's requested language.
 
 ## Morning digest
 
