@@ -5,6 +5,9 @@
 #   $env:HIREBREW_VERSION       Pin a specific version (e.g. 0.2.0 or cli-v0.2.0)
 #   $env:HIREBREW_INSTALL_DIR   Destination directory (default: $env:LOCALAPPDATA\hirebrew\bin)
 #   $env:HIREBREW_RELEASES_URL  Override GitHub Releases base URL
+#
+# In an interactive console it ends by offering 'hirebrew setup' (connects the AI apps on this computer); without one
+# (CI, redirected input) it prints a hint.
 $ErrorActionPreference = 'Stop'
 
 $ReleasesUrl = if ($env:HIREBREW_RELEASES_URL) { $env:HIREBREW_RELEASES_URL.TrimEnd('/') } else { 'https://github.com/npavlov/hirebrew-ai/releases' }
@@ -84,6 +87,18 @@ try {
   Write-Host ""
   Write-Host "Next: run 'hirebrew login' to connect your HireBrew account."
   Write-Host "Updates install automatically (or run 'hirebrew update' anytime)."
+  Write-Host ""
+  if ([Environment]::UserInteractive -and -not [Console]::IsInputRedirected -and -not $env:CI) {
+    $answer = Read-Host "Connect HireBrew to the AI apps on this computer now (hirebrew setup)? [Y/n]"
+    if ($answer -eq '' -or $answer -match '^(?i)(y|yes)$') {
+      & $target setup
+      if ($LASTEXITCODE -ne 0) { Write-Host "Setup did not finish; run 'hirebrew setup' later." }
+    } else {
+      Write-Host "Skipped. Run 'hirebrew setup' later to connect your AI apps."
+    }
+  } else {
+    Write-Host "Run 'hirebrew setup' to connect HireBrew to the AI apps on this computer."
+  }
 } finally {
   Remove-Item -Recurse -Force $tmpDir -ErrorAction SilentlyContinue
 }

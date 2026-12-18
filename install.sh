@@ -6,6 +6,8 @@
 #   HIREBREW_VERSION       Pin a specific version (e.g. 0.2.0 or cli-v0.2.0)
 #   HIREBREW_INSTALL_DIR   Destination directory (default: $HOME/.local/bin)
 #   HIREBREW_RELEASES_URL  Override GitHub Releases base URL
+#
+# In a terminal it ends by offering 'hirebrew setup' (connects the AI apps on this computer); without one it prints a hint.
 set -eu
 
 RELEASES_URL="${HIREBREW_RELEASES_URL:-https://github.com/npavlov/hirebrew-ai/releases}"
@@ -72,6 +74,27 @@ sha256_file() {
   fi
 }
 
+# offer_setup asks whether to run 'hirebrew setup' now (Enter means yes). It reads the answer from the terminal, because
+# with 'curl | sh' standard input is the script; without a terminal (CI, a pipe to a file) it only prints a hint.
+offer_setup() {
+  if [ -t 1 ] && (exec </dev/tty) 2>/dev/null; then
+    say ""
+    printf 'Connect HireBrew to the AI apps on this computer now (hirebrew setup)? [Y/n] '
+    answer=""
+    read -r answer </dev/tty || answer="n"
+    case "$answer" in
+      ""|y|Y|yes|Yes|YES)
+        "$1" setup </dev/tty || say "Setup did not finish; run 'hirebrew setup' later."
+        ;;
+      *)
+        say "Skipped. Run 'hirebrew setup' later to connect your AI apps."
+        ;;
+    esac
+  else
+    say "Run 'hirebrew setup' to connect HireBrew to the AI apps on this computer."
+  fi
+}
+
 main() {
   need_cmd curl
   need_cmd tar
@@ -123,6 +146,7 @@ main() {
   say ""
   say "Next: run 'hirebrew login' to connect your HireBrew account."
   say "Updates install automatically (or run 'hirebrew update' anytime)."
+  offer_setup "${INSTALL_DIR}/hirebrew"
 }
 
 main "$@"

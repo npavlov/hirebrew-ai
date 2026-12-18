@@ -42,8 +42,19 @@ Then sign in via browser OAuth and start searching:
 
 ```bash
 hirebrew login
-hirebrew search --query "senior go" --remote
+hirebrew search "senior go" --work-mode remote
 ```
+
+Connect every AI app on your computer at once (Claude Code, Codex, Cursor, VS Code, Devin Desktop/Windsurf, Gemini CLI, Antigravity, Zed) and add the HireBrew skill where they read skills:
+
+```bash
+hirebrew setup --dry-run              # show the files it would change
+hirebrew setup                        # asks once, backs up each file, then tells you how each app signs in
+hirebrew setup --only claude-code,cursor   # only these apps (ids as the plan shows them)
+hirebrew setup --remove               # undo exactly what setup added
+```
+
+Setup writes no token: each app signs in to HireBrew with OAuth itself. The skills it installed follow the CLI version. The installers offer to run it right away.
 
 Self-updates run automatically once per day (disable with `HIREBREW_NO_AUTO_UPDATE=1`) or on demand via `hirebrew update`. Prebuilt archives and SHA-256 checksums live on [GitHub Releases](https://github.com/npavlov/hirebrew-ai/releases/latest).
 
@@ -107,13 +118,15 @@ Open your assistant's custom MCP connector settings, add `https://hirebrew.io/mc
 
 ## MCP tools
 
-HireBrew exposes 16 tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP access requires a HireBrew Pro plan (includes a free trial at [hirebrew.io/account/ai](https://hirebrew.io/account/ai)):
+HireBrew exposes 18 tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP access requires a HireBrew Pro plan (includes a free trial at [hirebrew.io/account/ai](https://hirebrew.io/account/ai)):
 
 - `search_jobs` — Search active European, CIS, and remote digital jobs with catalog filters.
 - `get_job` — Read full structured details for one catalog job.
 - `list_companies` — Browse hiring companies with remote and visa-sponsor filters.
 - `get_company` — Read one company profile, visa sponsor registers, and open-job breakdowns.
 - `get_matches` — Rank active jobs matched to your résumé and search profile.
+- `list_saved_searches` — Read saved filters, schedules and optional counts since local midnight with explicit `saved_searches:read` permission.
+- `get_saved_search` — Inspect one saved search and preview up to 10 new jobs with the same permission. Manage alerts in your account.
 - `list_applications` — List tracked applications or bookmarks in your Tracker.
 - `get_application` — Read one application's timeline, notes, archived posting, or prep facts.
 - `save_application` — Create, update, bookmark, or remove a tracked application.
@@ -122,7 +135,7 @@ HireBrew exposes 16 tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP 
 - `get_master_resume` — Read your structured Master Résumé with stable entry and bullet IDs.
 - `save_master_resume` — Create or update your structured Master Résumé.
 - `get_job_gap_context` — Read Master Résumé, job context, 3-bucket gap report, and existing versions in one call.
-- `list_tailored_resumes` — List saved tailored résumé versions, optionally filtered by job or application.
+- `list_tailored_resumes` — List saved tailored résumé versions, optionally filtered by job or application, or read one in full by its id.
 - `save_tailored_resume` — Create or update a Fact Gate-verified tailored résumé and get review + PDF/DOCX links.
 - `get_limits` — Inspect current plan limits and remaining API quotas.
 
