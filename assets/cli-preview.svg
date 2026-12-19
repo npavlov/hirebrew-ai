@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" fill="none">
+  <title>HireBrew CLI preview — setup and daily matches</title>
+  <defs>
+    <linearGradient id="term-top" x1="0" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB43B"/>
+      <stop offset="0.5" stop-color="#F4502E"/>
+      <stop offset="1" stop-color="#B3278A"/>
+    </linearGradient>
+    <clipPath id="term-clip">
+      <rect x="0" y="0" width="960" height="404" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#term-clip)">
+    <!-- Terminal background -->
+    <rect x="0" y="0" width="960" height="404" rx="14" fill="#0F1117"/>
+    <!-- Title bar -->
+    <rect x="0" y="0" width="960" height="40" fill="#181B24"/>
+    <rect x="0" y="0" width="960" height="3" fill="url(#term-top)"/>
+    <circle cx="24" cy="21" r="5.5" fill="#FF5F56"/>
+    <circle cx="44" cy="21" r="5.5" fill="#FFBD2E"/>
+    <circle cx="64" cy="21" r="5.5" fill="#27C93F"/>
+    <text x="480" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" fill="#8B949E">hirebrew — zsh</text>
+
+    <!-- Terminal content -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5">
+      <!-- Command 1: hirebrew setup -->
+      <text x="28" y="76" fill="#FFB43B">$</text>
+      <text x="46" y="76" fill="#F4ECE7" font-weight="600">hirebrew setup --only claude-code,cursor</text>
+
+      <text x="28" y="104" fill="#22C55E">✓</text>
+      <text x="46" y="104" fill="#C9D1D9">Claude Code</text>
+      <text x="166" y="104" fill="#8B949E">added MCP server (https://hirebrew.io/mcp) + skill ~/.claude/skills/hirebrew</text>
+
+      <text x="28" y="128" fill="#22C55E">✓</text>
+      <text x="46" y="128" fill="#C9D1D9">Cursor</text>
+      <text x="166" y="128" fill="#8B949E">added MCP server (https://hirebrew.io/mcp) + skill ~/.agents/skills/hirebrew</text>
+
+      <text x="28" y="152" fill="#8B949E">No tokens written. Each app signs in via OAuth 2.1 when you first connect.</text>
+
+      <!-- Divider -->
+      <line x1="28" y1="176" x2="932" y2="176" stroke="#222736" stroke-width="1"/>
+
+      <!-- Command 2: hirebrew matches -->
+      <text x="28" y="208" fill="#FFB43B">$</text>
+      <text x="46" y="208" fill="#F4ECE7" font-weight="600">hirebrew matches --band strong --posted 1 --limit 3</text>
+
+      <!-- Table header -->
+      <text x="28" y="242" fill="#6E7681" font-size="12" font-weight="600">BAND</text>
+      <text x="116" y="242" fill="#6E7681" font-size="12" font-weight="600">ROLE</text>
+      <text x="430" y="242" fill="#6E7681" font-size="12" font-weight="600">COMPANY</text>
+      <text x="580" y="242" fill="#6E7681" font-size="12" font-weight="600">LOCATION / MODE</text>
+      <text x="790" y="242" fill="#6E7681" font-size="12" font-weight="600">PAY (EUR/MO)</text>
+
+      <line x1="28" y1="252" x2="932" y2="252" stroke="#1E2330" stroke-width="1"/>
+
+      <!-- Row 1 -->
+      <rect x="28" y="264" width="66" height="22" rx="5" fill="#16A34A" fill-opacity="0.18"/>
+      <text x="61" y="279" text-anchor="middle" fill="#4ADE80" font-size="12" font-weight="600">strong</text>
+      <text x="116" y="280" fill="#F4ECE7">Senior Backend Engineer (Go)</text>
+      <text x="430" y="280" fill="#C9D1D9">Northstar Pay</text>
+      <text x="580" y="280" fill="#8B949E">Remote · EU/EEA</text>
+      <text x="790" y="280" fill="#FFB43B">6,500 – 8,200</text>
+
+      <!-- Row 2 -->
+      <rect x="28" y="298" width="66" height="22" rx="5" fill="#16A34A" fill-opacity="0.18"/>
+      <text x="61" y="313" text-anchor="middle" fill="#4ADE80" font-size="12" font-weight="600">strong</text>
+      <text x="116" y="314" fill="#F4ECE7">Staff Platform Engineer</text>
+      <text x="430" y="314" fill="#C9D1D9">Kestrel Cloud</text>
+      <text x="580" y="314" fill="#8B949E">Amsterdam · NL IND</text>
+      <text x="790" y="314" fill="#FFB43B">7,400 – 9,000</text>
+
+      <!-- Row 3 -->
+      <rect x="28" y="332" width="66" height="22" rx="5" fill="#16A34A" fill-opacity="0.18"/>
+      <text x="61" y="347" text-anchor="middle" fill="#4ADE80" font-size="12" font-weight="600">strong</text>
+      <text x="116" y="348" fill="#F4ECE7">Distributed Systems Engineer</text>
+      <text x="430" y="348" fill="#C9D1D9">Veridian Labs</text>
+      <text x="580" y="348" fill="#8B949E">London · UK Sponsor</text>
+      <text x="790" y="348" fill="#FFB43B">6,800 – 8,500</text>
+
+      <!-- Footer status -->
+      <text x="28" y="384" fill="#6E7681" font-size="12.5">Showing 3 of 14 new matches · Run `hirebrew job &lt;id&gt;` or ask your AI to tailor your CV</text>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="958.5" height="402.5" rx="13.5" stroke="#262B38" stroke-width="1.5"/>
+</svg>

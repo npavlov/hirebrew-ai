@@ -1,67 +1,119 @@
-# HireBrew for your AI
+<p align="center">
+  <a href="https://hirebrew.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+      <img src="assets/hero-light.svg" alt="HireBrew for your AI — Europe's digital jobs, résumé matches & tracker over MCP and CLI" width="100%">
+    </picture>
+  </a>
+</p>
 
-[![HireBrew](https://img.shields.io/badge/App-hirebrew.io-111827?style=flat-square)](https://hirebrew.io)
-[![CLI Release](https://img.shields.io/github/v/release/npavlov/hirebrew-ai?include_prereleases&label=CLI&style=flat-square)](https://github.com/npavlov/hirebrew-ai/releases/latest)
-[![MCP](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%2B%20OAuth%202.1-2563eb?style=flat-square)](https://hirebrew.io/ai)
-[![License: MIT](https://img.shields.io/badge/License-MIT-16a34a?style=flat-square)](LICENSE)
+<p align="center">
+  <a href="https://hirebrew.io"><img src="https://img.shields.io/badge/Open-hirebrew.io-F4502E?style=for-the-badge" alt="Open HireBrew"></a>
+  <a href="https://hirebrew.io/account/ai"><img src="https://img.shields.io/badge/Connect-MCP%20%2B%20OAuth%202.1-1E1621?style=for-the-badge" alt="Connect MCP"></a>
+  <a href="https://github.com/npavlov/hirebrew-ai/releases/latest"><img src="https://img.shields.io/github/v/release/npavlov/hirebrew-ai?include_prereleases&label=CLI&color=2563EB&style=for-the-badge" alt="Latest CLI Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16A34A?style=for-the-badge" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <strong>Works with</strong>&nbsp;&nbsp;
+  <a href="#claude-code-recommended-plugin--skill" title="Claude / Claude Code"><img src="https://hirebrew.io/static/logos/claude.svg" height="22" alt="Claude"></a>&nbsp;&nbsp;
+  <a href="#chat-apps-claude-chatgpt-le-chat-perplexity" title="ChatGPT"><picture><source media="(prefers-color-scheme: dark)" srcset="https://hirebrew.io/static/logos/chatgpt-dark.svg"><img src="https://hirebrew.io/static/logos/chatgpt.svg" height="22" alt="ChatGPT"></picture></a>&nbsp;&nbsp;
+  <a href="#1-one-click-mcp-install" title="Cursor"><picture><source media="(prefers-color-scheme: dark)" srcset="https://hirebrew.io/static/logos/cursor-dark.svg"><img src="https://hirebrew.io/static/logos/cursor.svg" height="22" alt="Cursor"></picture></a>&nbsp;&nbsp;
+  <a href="#1-one-click-mcp-install" title="VS Code"><img src="https://hirebrew.io/static/logos/vscode.svg" height="22" alt="VS Code"></a>&nbsp;&nbsp;
+  <a href="#gemini-cli-extension--guidance" title="Gemini CLI"><img src="https://hirebrew.io/static/logos/gemini.svg" height="22" alt="Gemini CLI"></a>&nbsp;&nbsp;
+  <a href="#windsurf" title="Windsurf"><img src="https://hirebrew.io/static/logos/windsurf.svg" height="22" alt="Windsurf"></a>&nbsp;&nbsp;
+  <a href="#antigravity-cli" title="Antigravity"><img src="https://hirebrew.io/static/logos/antigravity.svg" height="22" alt="Antigravity"></a>&nbsp;&nbsp;
+  <a href="#2-install-hirebrew-cli-hirebrew" title="Zed"><img src="https://hirebrew.io/static/logos/zed.svg" height="22" alt="Zed"></a>&nbsp;&nbsp;
+  <a href="#1-one-click-mcp-install" title="Kiro"><img src="https://hirebrew.io/static/logos/kiro.svg" height="22" alt="Kiro"></a>&nbsp;&nbsp;
+  <a href="#1-one-click-mcp-install" title="LM Studio"><img src="https://hirebrew.io/static/logos/lmstudio.svg" height="22" alt="LM Studio"></a>&nbsp;&nbsp;
+  <a href="#chat-apps-claude-chatgpt-le-chat-perplexity" title="Le Chat"><img src="https://hirebrew.io/static/logos/lechat.svg" height="22" alt="Le Chat"></a>&nbsp;&nbsp;
+  <a href="#chat-apps-claude-chatgpt-le-chat-perplexity" title="Perplexity"><img src="https://hirebrew.io/static/logos/perplexity.svg" height="22" alt="Perplexity"></a>
+</p>
+
+<p align="center">
+  <a href="https://hirebrew.io">Web App</a> ·
+  <a href="https://hirebrew.io/for-you">For You Matches</a> ·
+  <a href="https://hirebrew.io/companies/visa-sponsors">Verified Visa Sponsors</a> ·
+  <a href="https://hirebrew.io/tracker">Application Tracker</a> ·
+  <a href="https://hirebrew.io/account/resume">Résumé Builder</a> ·
+  <a href="https://hirebrew.io/ai">MCP Docs</a> ·
+  <a href="https://hirebrew.io/pricing">Pricing</a>
+</p>
+
+---
 
 Official **MCP plugins, extensions, agent skill, CLI installers, and job-search guides** for **[HireBrew](https://hirebrew.io)** — the European, CIS, and remote digital job-search platform built for both people and AI assistants.
 
-Search live jobs pulled directly from company ATS boards, rank roles against your résumé, tailor a fact-checked CV without AI fluff, and track every recruiter update from **Claude, ChatGPT, Cursor, VS Code, Codex, Windsurf, Gemini CLI, Antigravity, Kiro, LM Studio, or your terminal**.
-
-- **Web App:** [hirebrew.io](https://hirebrew.io) — [For you matches](https://hirebrew.io/for-you) · [Visa sponsors](https://hirebrew.io/companies/visa-sponsors) · [Application Tracker](https://hirebrew.io/tracker) · [Résumé Builder](https://hirebrew.io/account/resume) · [Pricing](https://hirebrew.io/pricing)
 - **MCP endpoint (Streamable HTTP + OAuth 2.1):** `https://hirebrew.io/mcp`
 - **AI & MCP documentation:** [hirebrew.io/ai](https://hirebrew.io/ai)
 - **Guided setup & OAuth connections:** [hirebrew.io/account/ai](https://hirebrew.io/account/ai)
 
 ---
 
-## Why HireBrew?
+## Without vs. with HireBrew
 
-Most job boards mix stale reposts, recruitment agencies, and vague "remote" tags. Most AI job-search tools either fabricate résumé claims or blast spam applications on your behalf. HireBrew takes the opposite approach:
-
-- **Direct, structured job data:** Active roles normalized across European, CIS, and global-remote employers — with monthly EUR pay ranges, work mode (`remote`, `hybrid`, `onsite`), time-zone bounds, spoken languages, seniority, and agency filtering.
-- **Verified visa sponsorship:** Companies matched against official government sponsor registers — the UK GOV.UK Register of Licensed Sponsors and the Netherlands IND Recognized Sponsors ([browse verified sponsors](https://hirebrew.io/companies/visa-sponsors)).
-- **Semantic "For you" matching:** Ranks live roles against your Master Résumé and search profile with transparent fit signals and exact `[from, to)` windows for morning digests ([For you](https://hirebrew.io/for-you)).
-- **Fact Gate-verified résumé tailoring:** Every tailored résumé bullet traces back to your Master Résumé by stable ID. The server flags invented metrics, unverified skills, verb drift, and AI-slop clichés before exporting clean PDF/DOCX files ([Résumé Builder](https://hirebrew.io/account/resume)).
-- **Human-in-the-loop by design:** HireBrew **never** auto-applies to employers, sends emails on your behalf, or sells your data. You stay in control of every submission.
-- **Least-privilege OAuth 2.1:** Connect with scoped permissions (`jobs:read`, `matching:read`, `applications:read`, `applications:write`, `resume:read`, `resume:write`) and revoke any client in one click at [hirebrew.io/account/ai](https://hirebrew.io/account/ai).
+| Typical job-search setup | With [HireBrew](https://hirebrew.io) + MCP / CLI |
+|---|---|
+| Stale aggregator reposts, agencies mixed with direct employers, and misleading "Remote" tags | **Direct ATS ingestion** normalized with work mode, `work_from` eligibility, UTC time zones, EUR/month salaries, and agency filtering |
+| Guessing whether a company can legally sponsor a UK or Dutch work visa | **Daily verification** against official GOV.UK and Netherlands IND sponsor registers ([browse sponsors](https://hirebrew.io/companies/visa-sponsors)) |
+| Copy-pasting job ads into chat and getting hallucinated skills + AI-slop clichés | **Fact Gate résumé tailoring** tied by stable IDs to your Master Résumé, flagging invented metrics, verb drift, and clichés before PDF/DOCX export |
+| Scattered spreadsheets where postings disappear before the interview | **Application Tracker** that archives the job posting when you apply, tracks timelines, and measures funnel reply rates |
+| Auto-apply bots that spam employers and ruin your reputation | **Human-in-the-loop by design** — HireBrew never auto-applies or messages employers on your behalf |
 
 ---
 
-## Job Search Guides
+## How it works
 
-Practical, research-backed playbooks written for engineers, product managers, designers, data specialists, and marketers searching across Europe and remote markets. Designed to work standalone or alongside **[HireBrew](https://hirebrew.io)** and your AI assistant.
+```mermaid
+flowchart LR
+    A["AI Assistant or Terminal<br/>Claude · ChatGPT · Cursor · VS Code<br/>Codex · Gemini · Windsurf · hirebrew CLI"] -->|"OAuth 2.1 + PKCE<br/>Streamable HTTP"| B["HireBrew MCP<br/>https://hirebrew.io/mcp<br/>15 scoped tools"]
+    B --> C["Live ATS Catalog<br/>&amp; UK/NL Visa Sponsors"]
+    B --> D["For You Semantic<br/>Résumé Matching"]
+    B --> E["Fact Gate Résumé<br/>Builder &amp; PDF/DOCX"]
+    B --> F["Application Tracker<br/>&amp; Funnel Stats"]
+```
+
+---
+
+## Job search guides
+
+> [!TIP]
+> Every guide works standalone — and includes exact `hirebrew` CLI commands and MCP prompts you can run in your AI assistant.
 
 | Guide | What you'll learn |
 |---|---|
-| **[AI Job Search Workflow](guides/ai-job-search-workflow.md)** | How to run morning match digests, triage roles, and automate job-search busywork with Claude, ChatGPT, Cursor, or CLI without hurting reply rates |
-| **[Tailoring Your Résumé Truthfully](guides/tailoring-your-resume-truthfully.md)** | The Master Résumé method, 3-bucket skill gap analysis, Six-Second Clarity Gate, Recruiter-Side Risk Map, and avoiding AI-slop clichés |
-| **[Remote & Tech Jobs in Europe](guides/remote-and-tech-jobs-in-europe.md)** | Navigating EU/EEA vs global remote eligibility, permanent vs B2B/EOR contracts, EUR salary normalization, and verified UK/NL visa sponsorship |
-| **[Cover Letters & Recruiter Outreach](guides/cover-letters-and-recruiter-outreach.md)** | Writing crisp 150–200 word cover letters, cold outreach, and recruiter notes grounded in real outcomes instead of filler |
-| **[Tracking Applications & Follow-Ups](guides/tracking-job-applications-and-follow-ups.md)** | Measuring your job-search funnel, diagnosing where applications stall, and setting a realistic follow-up cadence |
+| **[AI Job Search Workflow](guides/ai-job-search-workflow.md)** | Run morning match digests, triage roles, and automate job-search busywork with Claude, ChatGPT, Cursor, or CLI without hurting reply rates |
+| **[Tailoring Your Résumé Truthfully](guides/tailoring-your-resume-truthfully.md)** | Master Résumé workflow, 3-bucket skill gap analysis, Six-Second Clarity Gate, Recruiter-Side Risk Map, and cutting AI-slop clichés |
+| **[Remote & Tech Jobs in Europe](guides/remote-and-tech-jobs-in-europe.md)** | EU/EEA vs global remote eligibility, permanent vs B2B/EOR contracts, EUR salary normalization, and verified UK/NL visa sponsorship |
+| **[Cover Letters & Recruiter Outreach](guides/cover-letters-and-recruiter-outreach.md)** | Crisp 150–200 word cover letters, cold outreach, and recruiter notes grounded in real outcomes instead of filler |
+| **[Tracking Applications & Follow-Ups](guides/tracking-job-applications-and-follow-ups.md)** | Measure your job-search funnel, diagnose where applications stall, and set a realistic follow-up cadence |
 | **[How ATS Systems Actually Work](guides/ats-and-hiring-pipeline-reality.md)** | Debunking ATS auto-reject myths (Greenhouse, Lever, Ashby, Workday, Personio), clean PDF/DOCX formatting, and why applying early wins |
 
-Browse the full index in [guides/README.md](guides/README.md).
+Browse the full reading order in [guides/README.md](guides/README.md).
 
 ---
 
 ## Quick start
 
-### 1. One-click MCP install (desktop IDEs & apps)
+### 1. One-click MCP install
 
 | Client | Install |
 |---|---|
-| **Cursor** | [![Install MCP Server](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=hirebrew&config=eyJ1cmwiOiJodHRwczovL2hpcmVicmV3LmlvL21jcCJ9) |
-| **VS Code** | [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522hirebrew%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%3A%2F%2Fhirebrew.io%2Fmcp%2522%257D) |
-| **Kiro** | [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=hirebrew&config=%7B%22url%22%3A%22https%3A%2F%2Fhirebrew.io%2Fmcp%22%7D) |
-| **LM Studio** | [![Add MCP Server to LM Studio](https://files.lmstudio.ai/deeplink/mcp-install-dark.svg)](https://hirebrew.io/account/ai/connect/lmstudio) |
+| <img src="https://hirebrew.io/static/logos/cursor.svg" height="18" alt="Cursor">&nbsp; **Cursor** | [![Install MCP Server](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=hirebrew&config=eyJ1cmwiOiJodHRwczovL2hpcmVicmV3LmlvL21jcCJ9) |
+| <img src="https://hirebrew.io/static/logos/vscode.svg" height="18" alt="VS Code">&nbsp; **VS Code** | [Add to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522hirebrew%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%3A%2F%2Fhirebrew.io%2Fmcp%2522%257D) |
+| <img src="https://hirebrew.io/static/logos/kiro.svg" height="18" alt="Kiro">&nbsp; **Kiro** | [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=hirebrew&config=%7B%22url%22%3A%22https%3A%2F%2Fhirebrew.io%2Fmcp%22%7D) |
+| <img src="https://hirebrew.io/static/logos/lmstudio.svg" height="18" alt="LM Studio">&nbsp; **LM Studio** | [![Add MCP Server to LM Studio](https://files.lmstudio.ai/deeplink/mcp-install-dark.svg)](https://hirebrew.io/account/ai/connect/lmstudio) |
 
 Deep link for LM Studio: `lmstudio://add_mcp?name=hirebrew&config=eyJ1cmwiOiJodHRwczovL2hpcmVicmV3LmlvL21jcCJ9`
 
 ### 2. Install HireBrew CLI (`hirebrew`)
 
-The standalone `hirebrew` CLI connects directly to `https://hirebrew.io/mcp` over OAuth 2.1 and can also wire up every AI app on your machine in one command.
+The standalone `hirebrew` CLI connects directly to `https://hirebrew.io/mcp` over OAuth 2.1 and can configure every AI app on your machine in one command.
+
+<p align="center">
+  <img src="assets/cli-preview.svg" alt="HireBrew CLI preview showing hirebrew setup and hirebrew matches output" width="100%">
+</p>
 
 **macOS / Linux:**
 
@@ -82,7 +134,7 @@ brew tap npavlov/hirebrew-ai https://github.com/npavlov/hirebrew-ai
 brew install npavlov/hirebrew-ai/hirebrew
 ```
 
-Sign in via browser OAuth and run your first search:
+Sign in via browser OAuth and start searching:
 
 ```bash
 hirebrew login
@@ -98,11 +150,10 @@ hirebrew setup --only claude-code,cursor   # configure only specific apps
 hirebrew setup --remove                    # undo exactly what setup added
 ```
 
-`hirebrew setup` writes no token: each app signs in to HireBrew with OAuth itself. Installed skills follow the CLI version automatically.
+> [!NOTE]
+> `hirebrew setup` writes no token: each app signs in to HireBrew with OAuth itself. Installed skills follow the CLI version automatically. Self-updates run once per day (`HIREBREW_NO_AUTO_UPDATE=1` disables) or on demand via `hirebrew update`. Prebuilt binaries and SHA-256 checksums live on [GitHub Releases](https://github.com/npavlov/hirebrew-ai/releases/latest).
 
-Self-updates run automatically once per day (disable with `HIREBREW_NO_AUTO_UPDATE=1`) or on demand via `hirebrew update`. Prebuilt binaries and SHA-256 checksums live on [GitHub Releases](https://github.com/npavlov/hirebrew-ai/releases/latest).
-
-### 3. Terminal & CLI clients (manual setup)
+### 3. Terminal, CLI & chat clients (manual setup)
 
 #### Claude Code (recommended: plugin + skill)
 
@@ -118,6 +169,9 @@ claude mcp add --transport http --scope user hirebrew https://hirebrew.io/mcp
 ```
 
 Then run `/mcp` inside Claude Code to sign in to HireBrew.
+
+<details>
+<summary><strong>Codex, Antigravity CLI, Gemini CLI, Windsurf, and Chat apps (Claude, ChatGPT, Le Chat, Perplexity)</strong></summary>
 
 #### Codex
 
@@ -144,9 +198,11 @@ gemini extensions install https://github.com/npavlov/hirebrew-ai
 devin mcp add hirebrew https://hirebrew.io/mcp -s user
 ```
 
-### 4. Chat apps (Claude, ChatGPT, Le Chat, Perplexity)
+#### Chat apps (Claude, ChatGPT, Le Chat, Perplexity)
 
 Open your assistant's custom MCP connector settings, add `https://hirebrew.io/mcp`, and sign in with your HireBrew account via OAuth. For step-by-step instructions, token fallback, and active connections, open [hirebrew.io/account/ai](https://hirebrew.io/account/ai).
+
+</details>
 
 ---
 
@@ -191,17 +247,18 @@ Once connected to `https://hirebrew.io/mcp` (especially with the HireBrew skill 
 
 ---
 
-## MCP tools (14)
+## MCP tools (15)
 
-HireBrew exposes 14 focused tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP access requires a HireBrew Pro plan (includes a free trial at [hirebrew.io/account/ai](https://hirebrew.io/account/ai)). Authenticated `tools/list` automatically shows only the tools granted by your OAuth scopes.
+HireBrew exposes 15 focused tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP access requires a HireBrew Pro plan (includes a free trial at [hirebrew.io/account/ai](https://hirebrew.io/account/ai)). Authenticated `tools/list` automatically shows only the tools granted by your OAuth scopes.
 
-### Job Discovery & Matching
+### Job Discovery, Matching & Playbooks
 
 | Tool | Scope | Purpose |
 |---|---|---|
 | `search_jobs` | `jobs:read` | Search active European, CIS, and remote digital jobs with structured filters (role, skills, places, work mode, EUR/month pay, visa sponsorship, time zone, seniority, agencies) |
 | `get_job` | `jobs:read` | Read full structured details for one catalog job: company facts, requirements, pay ranges, locations, skills, and tracked click-out URLs |
 | `get_matches` | `matching:read` | Read your "For you" job matches ranked against your résumé and search profile, with exact `[from, to)` windows for reliable digests |
+| `get_playbook` | `any` | Read a versioned HireBrew workflow rubric for your AI (for example, evaluating screening chances against your Master Résumé and a job) |
 
 ### Application Tracker
 
@@ -228,7 +285,9 @@ HireBrew exposes 14 focused tools over Streamable HTTP (`https://hirebrew.io/mcp
 
 ## Security & privacy
 
-- **No auto-apply or unsolicited messaging:** HireBrew never submits applications, emails recruiters, or contacts employers on your behalf.
+> [!IMPORTANT]
+> HireBrew **never** applies to employers, emails recruiters, or shares your data with third parties.
+
 - **Scoped OAuth 2.1:** Clients request only the permissions they need (PKCE S256 + rotating refresh tokens). Manage or revoke access any time at [hirebrew.io/account/ai](https://hirebrew.io/account/ai).
 - **Minimal local footprint:** The `hirebrew` CLI is a zero-dependency static binary (`CGO_ENABLED=0`), stores OAuth tokens with `0600` permissions, and verifies installer downloads against published SHA-256 checksums.
 - **Data control:** Export or delete your HireBrew account and data whenever you choose ([Privacy Policy](https://hirebrew.io/privacy)).
@@ -237,17 +296,29 @@ HireBrew exposes 14 focused tools over Streamable HTTP (`https://hirebrew.io/mcp
 
 ## FAQ
 
-**Do I need to use AI or the CLI to use HireBrew?**
+<details>
+<summary><strong>Do I need to use AI or the CLI to use HireBrew?</strong></summary>
+
 No. The web app at [hirebrew.io](https://hirebrew.io) gives you full access to job search, verified visa sponsors, "For you" matching, the Application Tracker, and the Résumé Builder. MCP and the CLI are optional ways to bring the same workflow into your editor, chat app, or terminal.
+</details>
 
-**Does HireBrew work outside Europe?**
+<details>
+<summary><strong>Does HireBrew work outside Europe?</strong></summary>
+
 HireBrew focuses on digital and tech roles across Europe, the CIS, and global/EMEA remote companies. Many listed remote roles accept candidates worldwide or across broad time-zone bands (`work_from`, `tz_min_offset`, `tz_max_offset`).
+</details>
 
-**Will HireBrew invent skills or metrics when tailoring my résumé?**
+<details>
+<summary><strong>Will HireBrew invent skills or metrics when tailoring my résumé?</strong></summary>
+
 No. Every tailored copy runs through HireBrew's Fact Gate against your Master Résumé: missing skills are flagged honestly rather than fabricated, and invented metrics, verb inflation, and AI-slop phrases produce explicit warnings.
+</details>
 
-**Is MCP access free?**
+<details>
+<summary><strong>Is MCP access free?</strong></summary>
+
 Searching jobs, browsing verified visa sponsors, basic tracking, and your account are available on Free. MCP access and advanced Pro tools (planned reminders, CSV/ICS export, unlimited tailoring) are part of HireBrew Pro, which includes a free trial — see [hirebrew.io/pricing](https://hirebrew.io/pricing).
+</details>
 
 ---
 
@@ -255,6 +326,7 @@ Searching jobs, browsing verified visa sponsors, basic tracking, and your accoun
 
 | Path | Purpose |
 |---|---|
+| `assets/` | Adaptive light/dark vector hero banners and CLI terminal preview (`SVG`) |
 | `guides/` | Practical job-search, résumé tailoring, European remote/visa, ATS, and AI workflow playbooks |
 | `.claude-plugin/marketplace.json` | Claude Code plugin marketplace (`hirebrew`) |
 | `plugins/hirebrew/` | Claude Code plugin manifest, `.mcp.json`, and the `hirebrew` workflow skill (`SKILL.md`) |

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" fill="none">
+  <title>HireBrew for your AI — Europe's digital jobs, résumé matches &amp; tracker over MCP and CLI</title>
+  <defs>
+    <linearGradient id="spark-dark" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="94">
+      <stop offset="0" stop-color="#FFB43B"/>
+      <stop offset="0.55" stop-color="#F4502E"/>
+      <stop offset="1" stop-color="#B3278A"/>
+    </linearGradient>
+    <linearGradient id="accent-bar-dark" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFB43B"/>
+      <stop offset="0.5" stop-color="#F4502E"/>
+      <stop offset="1" stop-color="#B3278A"/>
+    </linearGradient>
+    <radialGradient id="glow-dark" cx="88%" cy="28%" r="55%">
+      <stop offset="0" stop-color="#F4502E" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#B3278A" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#111318" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="card-clip-dark">
+      <rect x="0" y="0" width="1200" height="300" rx="20"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#card-clip-dark)">
+    <rect x="0" y="0" width="1200" height="300" rx="20" fill="#111318"/>
+    <rect x="0" y="0" width="1200" height="300" fill="url(#glow-dark)"/>
+    <rect x="0" y="0" width="1200" height="5" fill="url(#accent-bar-dark)"/>
+
+    <!-- Subtle grid accent on right -->
+    <g opacity="0.08" stroke="#F4ECE7" stroke-width="1">
+      <line x1="880" y1="0" x2="880" y2="300"/>
+      <line x1="960" y1="0" x2="960" y2="300"/>
+      <line x1="1040" y1="0" x2="1040" y2="300"/>
+      <line x1="1120" y1="0" x2="1120" y2="300"/>
+      <line x1="820" y1="75" x2="1200" y2="75"/>
+      <line x1="820" y1="150" x2="1200" y2="150"/>
+      <line x1="820" y1="225" x2="1200" y2="225"/>
+    </g>
+
+    <!-- HireBrew horizontal lockup (exact vector paths, dark mode) -->
+    <g transform="translate(56 42) scale(0.68)">
+      <g transform="translate(-7 -8)">
+        <path d="M17 11H79Q87 11 87 19C87 41 58 44 54.5 65Q54.5 72 48 72Q41.5 72 41.5 65C38 44 9 41 9 19Q9 11 17 11Z" fill="url(#spark-dark)"/>
+        <circle cx="48" cy="85.5" r="6.8" fill="url(#spark-dark)"/>
+      </g>
+      <path transform="translate(96 62)" fill="#F4ECE7" d="M23.75 0V-17.17Q23.75 -19.84 22.07 -21.51Q20.4 -23.19 17.73 -23.19Q16 -23.19 14.63 -22.44Q13.27 -21.7 12.49 -20.34Q11.72 -18.97 11.72 -17.17L8.56 -18.79Q8.56 -22.32 10.04 -24.95Q11.53 -27.59 14.17 -29.08Q16.8 -30.57 20.21 -30.57Q23.62 -30.57 26.26 -29.08Q28.89 -27.59 30.38 -24.99Q31.87 -22.38 31.87 -18.97V0ZM3.6 0V-44.83H11.72V0ZM37.82 0V-29.95H46V0ZM41.91 -34.78Q39.93 -34.78 38.63 -36.11Q37.32 -37.45 37.32 -39.43Q37.32 -41.35 38.63 -42.72Q39.93 -44.08 41.91 -44.08Q43.96 -44.08 45.23 -42.72Q46.5 -41.35 46.5 -39.43Q46.5 -37.45 45.23 -36.11Q43.96 -34.78 41.91 -34.78ZM52.58 0V-29.95H60.7V0ZM60.7 -16.55 57.54 -18.66Q58.09 -24.18 60.76 -27.37Q63.43 -30.57 68.45 -30.57Q70.62 -30.57 72.35 -29.85Q74.09 -29.14 75.52 -27.53L70.43 -21.7Q69.75 -22.44 68.79 -22.82Q67.83 -23.19 66.59 -23.19Q63.98 -23.19 62.34 -21.55Q60.7 -19.9 60.7 -16.55ZM91.26 0.62Q86.55 0.62 82.89 -1.4Q79.24 -3.41 77.1 -6.94Q74.96 -10.48 74.96 -15Q74.96 -19.47 77.03 -22.97Q79.11 -26.47 82.71 -28.55Q86.3 -30.63 90.71 -30.63Q95.05 -30.63 98.36 -28.68Q101.68 -26.72 103.57 -23.34Q105.46 -19.96 105.46 -15.69Q105.46 -14.88 105.37 -14.04Q105.28 -13.21 105.03 -12.15L79.86 -12.09V-18.17L101.25 -18.23L97.96 -15.69Q97.84 -18.35 97 -20.15Q96.16 -21.95 94.58 -22.91Q93 -23.87 90.71 -23.87Q88.29 -23.87 86.49 -22.79Q84.69 -21.7 83.73 -19.75Q82.77 -17.79 82.77 -15.13Q82.77 -12.4 83.79 -10.38Q84.82 -8.37 86.74 -7.29Q88.66 -6.2 91.2 -6.2Q93.5 -6.2 95.36 -6.97Q97.22 -7.75 98.58 -9.3L103.35 -4.53Q101.18 -1.98 98.05 -0.68Q94.92 0.62 91.26 0.62ZM126.48 0.62Q123.26 0.62 120.65 -0.74Q118.05 -2.11 116.5 -4.46Q114.95 -6.82 114.82 -9.73V-20.4Q114.95 -23.31 116.53 -25.64Q118.11 -27.96 120.71 -29.26Q123.32 -30.57 126.48 -30.57Q130.63 -30.57 133.92 -28.52Q137.21 -26.47 139.1 -22.94Q140.99 -19.41 140.99 -14.94Q140.99 -10.54 139.1 -7.01Q137.21 -3.47 133.92 -1.43Q130.63 0.62 126.48 0.62ZM109.86 0V-44.83H117.99V-22.57L116.62 -15.38L117.92 -8.06V0ZM125.12 -6.88Q127.35 -6.88 129.05 -7.91Q130.76 -8.93 131.72 -10.76Q132.68 -12.59 132.68 -15Q132.68 -17.36 131.72 -19.19Q130.76 -21.02 129.02 -22.04Q127.29 -23.06 125.05 -23.06Q122.82 -23.06 121.12 -22.04Q119.41 -21.02 118.45 -19.19Q117.49 -17.36 117.49 -15Q117.49 -12.59 118.45 -10.76Q119.41 -8.93 121.15 -7.91Q122.88 -6.88 125.12 -6.88ZM145.7 0V-29.95H153.82V0ZM153.82 -16.55 150.66 -18.66Q151.22 -24.18 153.88 -27.37Q156.55 -30.57 161.57 -30.57Q163.74 -30.57 165.48 -29.85Q167.21 -29.14 168.64 -27.53L163.56 -21.7Q162.87 -22.44 161.91 -22.82Q160.95 -23.19 159.71 -23.19Q157.11 -23.19 155.47 -21.55Q153.82 -19.9 153.82 -16.55ZM184.39 0.62Q179.68 0.62 176.02 -1.4Q172.36 -3.41 170.22 -6.94Q168.08 -10.48 168.08 -15Q168.08 -19.47 170.16 -22.97Q172.24 -26.47 175.83 -28.55Q179.43 -30.63 183.83 -30.63Q188.17 -30.63 191.49 -28.68Q194.8 -26.72 196.7 -23.34Q198.59 -19.96 198.59 -15.69Q198.59 -14.88 198.49 -14.04Q198.4 -13.21 198.15 -12.15L172.98 -12.09V-18.17L194.37 -18.23L191.08 -15.69Q190.96 -18.35 190.12 -20.15Q189.29 -21.95 187.71 -22.91Q186.12 -23.87 183.83 -23.87Q181.41 -23.87 179.61 -22.79Q177.82 -21.7 176.86 -19.75Q175.89 -17.79 175.89 -15.13Q175.89 -12.4 176.92 -10.38Q177.94 -8.37 179.86 -7.29Q181.78 -6.2 184.33 -6.2Q186.62 -6.2 188.48 -6.97Q190.34 -7.75 191.7 -9.3L196.48 -4.53Q194.31 -1.98 191.18 -0.68Q188.05 0.62 184.39 0.62ZM210.61 0 199.39 -29.95H207.58L214.89 -8.18L212.41 -8.12L219.91 -29.95H225.8L233.31 -8.12L230.83 -8.18L238.14 -29.95H246.33L235.17 0H229.28L221.71 -20.71H224.01L216.44 0Z"/>
+    </g>
+
+    <!-- Tagline pill beside logo -->
+    <rect x="306" y="54" width="102" height="30" rx="15" fill="#F4502E" fill-opacity="0.18" stroke="#F4502E" stroke-opacity="0.45"/>
+    <text x="357" y="74" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#FFB43B">for your AI</text>
+
+    <!-- Main headline & subtitle -->
+    <text x="56" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#F4ECE7" letter-spacing="-0.5">Europe's digital jobs, résumé matches &amp; tracker — for your AI</text>
+    <text x="56" y="185" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="400" fill="#A9A0AE">Direct ATS boards · Verified UK &amp; NL visa sponsors · Fact Gate résumé tailoring · Zero auto-apply spam</text>
+
+    <!-- Feature pills -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">
+      <rect x="56" y="218" width="166" height="36" rx="10" fill="#1A1D25" stroke="#2D313E"/>
+      <circle cx="76" cy="236" r="4.5" fill="#F4502E"/>
+      <text x="90" y="241" fill="#F4ECE7">15 MCP Tools</text>
+
+      <rect x="234" y="218" width="184" height="36" rx="10" fill="#1A1D25" stroke="#2D313E"/>
+      <circle cx="254" cy="236" r="4.5" fill="#FFB43B"/>
+      <text x="268" y="241" fill="#F4ECE7">OAuth 2.1 + PKCE</text>
+
+      <rect x="430" y="218" width="190" height="36" rx="10" fill="#1A1D25" stroke="#2D313E"/>
+      <circle cx="450" cy="236" r="4.5" fill="#D946EF"/>
+      <text x="464" y="241" fill="#F4ECE7">Standalone Go CLI</text>
+
+      <rect x="632" y="218" width="198" height="36" rx="10" fill="#1A1D25" stroke="#2D313E"/>
+      <circle cx="652" cy="236" r="4.5" fill="#22C55E"/>
+      <text x="666" y="241" fill="#F4ECE7">6 Job-Search Guides</text>
+    </g>
+
+    <!-- Right-hand endpoint badge -->
+    <rect x="910" y="218" width="234" height="36" rx="10" fill="#1D2230" stroke="#363D52"/>
+    <text x="1027" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" font-weight="600" fill="#FFB43B">https://hirebrew.io/mcp</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="19.5" stroke="#2A2E3B" stroke-width="1.5"/>
+</svg>

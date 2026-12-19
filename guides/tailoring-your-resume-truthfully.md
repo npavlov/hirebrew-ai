@@ -32,6 +32,17 @@ When you tailor for a specific role, you **select, reorder, and tighten** from t
 
 ## Step 2: Run a 3-Bucket Skill Gap Check
 
+```mermaid
+flowchart LR
+    M["Master Résumé<br/>(Verified source of truth)"] --> G["3-Bucket Gap Check<br/>vs. Target Job"]
+    G --> B1["1. Matched<br/>Keep prominent"]
+    G --> B2["2. Supported in Experience<br/>Promote using your wording"]
+    G --> B3["3. Missing<br/>Never fabricate"]
+    B1 --> FG["Fact Gate Verification<br/>No invented metrics or AI slop"]
+    B2 --> FG
+    FG --> OUT["ATS-Safe PDF / DOCX"]
+```
+
 Before editing a single word, compare the job description against your Master Résumé and classify every required and optional skill into three buckets:
 
 | Bucket | Meaning | What to do |

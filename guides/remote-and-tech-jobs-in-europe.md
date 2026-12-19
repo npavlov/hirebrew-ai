@@ -70,6 +70,9 @@ hirebrew search "data engineer" --work-mode remote --min-pay 5500 --filter salar
 
 ## Visa sponsorship and relocation: verify the register, not just the job ad
 
+> [!TIP]
+> Check official government sponsor registers before investing weeks in interviews: HireBrew matches active employers daily against the **UK GOV.UK** and **Netherlands IND** registers at **[hirebrew.io/companies/visa-sponsors](https://hirebrew.io/companies/visa-sponsors)**.
+
 Many job postings say *"we are an international team"* without actually sponsoring work visas — while plenty of licensed sponsors forget to mention sponsorship explicitly in every posting.
 
 ### How to verify sponsorship in key European destinations

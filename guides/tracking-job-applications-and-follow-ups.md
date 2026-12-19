@@ -36,6 +36,17 @@ Keep your stages clean and mutually exclusive so metrics stay trustworthy:
 
 ## Diagnosing your search bottleneck from funnel metrics
 
+```mermaid
+flowchart LR
+    A["Applied"] -->|"Low reply rate?<br/>Fix targeting &amp; top-third CV"| B["Recruiter Screen"]
+    B -->|"Stalling here?<br/>Align pay, visa &amp; scope"| C["Hiring Manager"]
+    C -->|"Stalling here?<br/>Check verb drift &amp; STAR depth"| D["Technical / Case"]
+    D -->|"Stalling here?<br/>Focus round-specific prep"| E["Offer"]
+```
+
+> [!NOTE]
+> Silence is **not** automatically a rejection — treat it as a prompt for a calm follow-up after 7–10 business days, and move stale items to `no_response` only after 3–4 weeks.
+
 After 15–25 targeted applications, your funnel numbers tell you **exactly** what to fix instead of guessing:
 
 | Symptom in your funnel | Likely root cause | Concrete fix |

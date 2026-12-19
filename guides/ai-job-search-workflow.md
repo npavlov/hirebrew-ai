@@ -31,6 +31,18 @@ The fix is simple: **automate discovery, comparison, and bookkeeping; keep judgm
 
 ## The 20-minute daily AI job-search loop
 
+```mermaid
+flowchart LR
+    A["1. Morning Digest<br/>get_matches / hirebrew matches"] --> B["2. Honest Gap Check<br/>get_job_gap_context"]
+    B -->|Stretch or mismatch| X["Skip early"]
+    B -->|Clear fit| C["3. Fact Gate Tailor<br/>save_tailored_resume"]
+    C --> D["4. Human Review &amp; Apply<br/>You click Send"]
+    D --> E["5. Log &amp; Weekly Audit<br/>save_application · get_tracker_stats"]
+```
+
+> [!IMPORTANT]
+> Keep discovery, gap analysis, and tracking automated — keep final wording, claim verification, and clicking Submit strictly human.
+
 Instead of doom-scrolling job boards for two hours, run a structured four-step loop using **[HireBrew](https://hirebrew.io)** through your AI assistant (Claude, ChatGPT, Cursor, VS Code, Codex, Gemini CLI) or the `hirebrew` CLI.
 
 ### Step 1: Morning match digest (5 minutes)
