@@ -212,14 +212,14 @@ Every command supports `--json` for scripting and pipes cleanly to `jq`.
 
 ```bash
 # Search catalog jobs (pay in EUR/month)
-hirebrew search "backend engineer" --work-mode remote --skill go --min-pay 5500 --posted 7
+hirebrew search "backend engineer" --work-mode remote --skill go --min-pay 5500 --posted 7 --hide-applied
 hirebrew search "product manager" --where germany --level senior --filter visa_sponsorship=true --filter exclude_agencies=true
 
 # Inspect a single job posting in full
 hirebrew job <job-uuid>
 
 # Read your personalized "For you" matches
-hirebrew matches --band strong --posted 3
+hirebrew matches --band strong --posted 3 --hide-applied
 
 # Track applications and inspect funnel health
 hirebrew tracker list --tab active
@@ -255,16 +255,16 @@ HireBrew exposes 14 focused tools over Streamable HTTP (`https://hirebrew.io/mcp
 
 | Tool | Scope | Purpose |
 |---|---|---|
-| `search_jobs` | `jobs:read` | Search active European, CIS, and remote digital jobs with structured filters (role, skills, places, work mode, EUR/month pay, visa sponsorship, time zone, seniority, agencies) |
+| `search_jobs` | `jobs:read` | Search active European, CIS, and remote digital jobs with structured filters (role, skills, places, work mode, EUR/month pay, visa sponsorship, time zone, seniority, agencies, `hide_applied`) |
 | `get_job` | `jobs:read` | Read full structured details for one catalog job: company facts, requirements, pay ranges, locations, skills, and tracked click-out URLs |
-| `get_matches` | `matching:read` | Read your "For you" job matches ranked against your résumé and search profile, with exact `[from, to)` windows for reliable digests |
-| `get_playbook` | `any` | Read a versioned HireBrew workflow rubric for your AI (`chances`, `tailor`, `letter`, `change`, `cv_check`, `matches`, `update`, `app_prep`, `app_reply`, `app_update`) |
+| `get_matches` | `matching:read` | Read your "For you" job matches ranked against your résumé and search profile, with `hide_applied` filtering and exact `[from, to)` windows for reliable digests |
+| `get_playbook` | `any` | Read a versioned HireBrew workflow rubric for your AI (`chances`, `tailor`, `letter`, `cv_check`, `matches`, `change`, `update`, `app_update`, `app_prep`, `app_reply`) |
 
 ### Application Tracker
 
 | Tool | Scope | Purpose |
 |---|---|---|
-| `list_applications` | `applications:read` | List tracked applications or bookmarks in your Tracker (supports `active`/`saved`/`closed`, `stalled`, phase filters, and CSV export on Pro) |
+| `list_applications` | `applications:read` | List tracked applications or bookmarks in your Tracker (supports `active`/`saved`/`closed`, `stalled`, phase filters, `had_interview`/`highest_phase`, and CSV export on Pro) |
 | `get_application` | `applications:read` | Read one application's timeline, private note, archived posting copy, company prep facts, or `.ics` calendar file (Pro) |
 | `save_application` | `applications:write` | Create, update, bookmark, bulk-close, or remove a tracked application (supports both HireBrew catalog jobs and external postings) |
 | `add_application_event` | `applications:write` | Record idempotent stage moves, interviews, outbound messages, test tasks, or follow-ups (`client_event_id` deduplication) |
