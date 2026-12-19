@@ -124,7 +124,7 @@ Ask one final question: *"If I were the hiring manager with 60 applicants to rev
 
 If you store your Master Résumé on **[HireBrew](https://hirebrew.io/account/resume)** and connect your AI assistant via `https://hirebrew.io/mcp`, the entire workflow is enforced by HireBrew's **Fact Gate**:
 
-1. Your assistant calls `get_job_gap_context` to read your Master Résumé, the target job, and the automated 3-bucket gap report in one step.
+1. Your assistant calls `get_playbook("tailor")`, `get_master_resume`, `get_job`, and `list_tailored_resumes` to read your Master Résumé, the target job, and any existing tailored versions.
 2. It saves a tailored copy via `save_tailored_resume`, linking every tailored bullet back to its `source_entry_id` and `source_bullet_ids`.
 3. HireBrew validates the copy server-side and returns explicit warnings if any `stripped_skills`, `invented_metrics`, `verb_drift`, or `slop_phrases` slipped in.
 4. You review the diff in your browser and download clean, ATS-safe PDF and DOCX files.

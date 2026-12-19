@@ -33,7 +33,7 @@ The fix is simple: **automate discovery, comparison, and bookkeeping; keep judgm
 
 ```mermaid
 flowchart LR
-    A["1. Morning Digest<br/>get_matches / hirebrew matches"] --> B["2. Honest Gap Check<br/>get_job_gap_context"]
+    A["1. Morning Digest<br/>get_matches / hirebrew matches"] --> B["2. Honest Fit Check<br/>get_playbook + get_master_resume + get_job"]
     B -->|Stretch or mismatch| X["Skip early"]
     B -->|Clear fit| C["3. Fact Gate Tailor<br/>save_tailored_resume"]
     C --> D["4. Human Review &amp; Apply<br/>You click Send"]
@@ -71,7 +71,7 @@ Because HireBrew ingests roles directly from company ATS boards and normalizes l
 
 Before tailoring anything, check whether the role is actually worth an application.
 
-> *"Call `get_job_gap_context` for `<job-uuid>`. Show me: (1) required skills I already have, (2) skills supported in my experience text, and (3) hard gaps — including seniority, language, location, or work-mode mismatches. Give me an honest go / stretch / skip recommendation."*
+> *"Call `get_playbook("chances")`, `get_master_resume`, and `get_job` for `<job-uuid>`. Show me: (1) required skills I already have, (2) skills supported in my experience text, and (3) hard gaps — including seniority, language, location, or work-mode mismatches. Give me an honest Strong Apply / Apply with Caveats / Stretch / Skip recommendation."*
 
 Skipping poorly aligned roles early frees you to put genuine effort into the roles where you have a realistic shot.
 

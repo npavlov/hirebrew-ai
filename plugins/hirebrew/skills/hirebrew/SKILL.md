@@ -10,7 +10,7 @@ Use the job seeker's configured HireBrew MCP connection. To connect a client, op
 | Request | Minimum token permissions |
 |---|---|
 | Morning matches for an existing profile | `matching:read` |
-| Tailor a résumé for a job | `resume:read`, `resume:write`. Add `jobs:read` only if searching the catalog first. |
+| Tailor a résumé for a job | `jobs:read`, `resume:read`, `resume:write` |
 | Record a recruiter update | `applications:read`, `applications:write`. Add `jobs:read` only if catalog lookup is needed. |
 | Weekly search report | `applications:read` |
 
@@ -25,11 +25,11 @@ Discover the permitted tools on the configured connection with `tools/list`. A 4
 
 ## Tailor résumé for a job
 
-1. Call `get_job_gap_context({"job_id":"<job UUID>"})` first. Never guess job requirements, entry IDs, bullet IDs or the candidate's history. If `master` is null, ask the owner to import or save their Master Résumé at `/account/resume?tab=master` (or save structured history they provide with `save_master_resume` after confirming every fact).
-2. Report the honest 3-bucket skill gap breakdown from `gap_report` to the user before editing:
-   - **Matched** (`required_skills_matched`, `optional_skills_matched`): already listed in Master skills.
-   - **Supported in experience** (`required_skills_supported`, `optional_skills_supported`): absent from the skills list, but named in the Master text — safe to promote into tailored `skills` without fabricating. A saved copy keeps the person's own wording of a skill ("K8s", not "Kubernetes"), in every language of the copy: a translated skill is removed.
-   - **Missing** (`required_skills_missing`, `optional_skills_missing`): zero trace in the Master Résumé. Never invent missing skills, employers, titles, dates, degrees, certifications or metrics; call out language, seniority, work-mode or location gaps honestly.
+1. Call `get_playbook({"name":"tailor"})`, `get_master_resume({})`, `get_job({"job_id":"<job UUID>"})`, and `list_tailored_resumes({"job_id":"<job UUID>"})` first. Never guess job requirements, entry IDs, bullet IDs or the candidate's history. If no Master Résumé exists, ask the owner to import or save their Master Résumé at `/account/resume?tab=master` (or save structured history they provide with `save_master_resume` after confirming every fact).
+2. Compare the job posting against the Master Résumé and report the honest skill-gap breakdown before editing:
+   - **Matched**: already listed in Master skills.
+   - **Supported in experience**: absent from the skills list, but named in the Master text — safe to promote into tailored `skills` without fabricating. A saved copy keeps the person's own wording of a skill ("K8s", not "Kubernetes"), in every language of the copy: a translated skill is removed.
+   - **Missing**: zero trace in the Master Résumé. Never invent missing skills, employers, titles, dates, degrees, certifications or metrics; call out language, seniority, work-mode or location gaps honestly.
 3. Apply the **Recruiter-Side Risk Map** and **Six-Second Clarity Gate**:
    - Resolve the five recruiter doubts using only verified Master facts: core stack proof, seniority scope, domain fit, logistics (location/work mode/languages), and concrete outcomes instead of generic duties.
    - Make the top third (headline, summary, and top 2–3 bullets of the most relevant roles) immediately prove target role fit, stack, and real impact. Trim unrelated bullets rather than padding.

@@ -77,7 +77,7 @@ Every sentence should earn its place:
 
 If you use **[HireBrew](https://hirebrew.io)** with an MCP-connected AI assistant (Claude, ChatGPT, Cursor, Codex, Gemini CLI):
 
-1. Ask your assistant to call `get_job_gap_context` for the target `job_id` so it reads your verified Master Résumé and the posting's real requirements — never fabricating claims.
+1. Ask your assistant to call `get_playbook("letter")`, `get_master_resume`, and `get_job` for the target `job_id` so it reads your verified Master Résumé and the posting's real requirements — never fabricating claims.
 2. Review and edit the draft so it sounds genuinely like you, then **send it yourself** (HireBrew never emails employers on your behalf).
 3. Once sent, save the exact text you sent in your [HireBrew Application Tracker](https://hirebrew.io/tracker) via `add_application_event` (`kind: "message"`, `direction: "out"`, `stage_label: "Cover letter"`) so you remember what you wrote before your first call — without copying private recruiter emails into the tracker.
 

@@ -67,7 +67,7 @@ Official **MCP plugins, extensions, agent skill, CLI installers, and job-search 
 
 ```mermaid
 flowchart LR
-    A["AI Assistant or Terminal<br/>Claude · ChatGPT · Cursor · VS Code<br/>Codex · Gemini · Windsurf · hirebrew CLI"] -->|"OAuth 2.1 + PKCE<br/>Streamable HTTP"| B["HireBrew MCP<br/>https://hirebrew.io/mcp<br/>15 scoped tools"]
+    A["AI Assistant or Terminal<br/>Claude · ChatGPT · Cursor · VS Code<br/>Codex · Gemini · Windsurf · hirebrew CLI"] -->|"OAuth 2.1 + PKCE<br/>Streamable HTTP"| B["HireBrew MCP<br/>https://hirebrew.io/mcp<br/>14 scoped tools"]
     B --> C["Live ATS Catalog<br/>&amp; UK/NL Visa Sponsors"]
     B --> D["For You Semantic<br/>Résumé Matching"]
     B --> E["Fact Gate Résumé<br/>Builder &amp; PDF/DOCX"]
@@ -247,9 +247,9 @@ Once connected to `https://hirebrew.io/mcp` (especially with the HireBrew skill 
 
 ---
 
-## MCP tools (15)
+## MCP tools (14)
 
-HireBrew exposes 15 focused tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP access requires a HireBrew Pro plan (includes a free trial at [hirebrew.io/account/ai](https://hirebrew.io/account/ai)). Authenticated `tools/list` automatically shows only the tools granted by your OAuth scopes.
+HireBrew exposes 14 focused tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP access requires a HireBrew Pro plan (includes a free trial at [hirebrew.io/account/ai](https://hirebrew.io/account/ai)). Authenticated `tools/list` automatically shows only the tools granted by your OAuth scopes.
 
 ### Job Discovery, Matching & Playbooks
 
@@ -258,7 +258,7 @@ HireBrew exposes 15 focused tools over Streamable HTTP (`https://hirebrew.io/mcp
 | `search_jobs` | `jobs:read` | Search active European, CIS, and remote digital jobs with structured filters (role, skills, places, work mode, EUR/month pay, visa sponsorship, time zone, seniority, agencies) |
 | `get_job` | `jobs:read` | Read full structured details for one catalog job: company facts, requirements, pay ranges, locations, skills, and tracked click-out URLs |
 | `get_matches` | `matching:read` | Read your "For you" job matches ranked against your résumé and search profile, with exact `[from, to)` windows for reliable digests |
-| `get_playbook` | `any` | Read a versioned HireBrew workflow rubric for your AI (for example, evaluating screening chances against your Master Résumé and a job) |
+| `get_playbook` | `any` | Read a versioned HireBrew workflow rubric for your AI (`chances`, `tailor`, `letter`, `change`, `cv_check`, `matches`, `update`, `app_prep`, `app_reply`, `app_update`) |
 
 ### Application Tracker
 
@@ -276,7 +276,6 @@ HireBrew exposes 15 focused tools over Streamable HTTP (`https://hirebrew.io/mcp
 |---|---|---|
 | `get_master_resume` | `resume:read` | Read your structured Master Résumé with stable entry and bullet IDs |
 | `save_master_resume` | `resume:write` | Create or replace your structured Master Résumé |
-| `get_job_gap_context` | `resume:read` | Read Master Résumé, target job context, 3-bucket skill gap report, and existing tailored copies in one call |
 | `list_tailored_resumes` | `resume:read` | List saved tailored résumé versions, optionally filtered by job or application |
 | `get_tailored_resume` | `resume:read` | Read one saved tailored résumé version in full by UUID, including manual web edits |
 | `save_tailored_resume` | `resume:write` | Create or update a Fact Gate-verified tailored résumé and receive review + direct PDF/DOCX download links |

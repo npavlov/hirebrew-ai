@@ -5,7 +5,7 @@ Use the job seeker's configured HireBrew MCP connection (`https://hirebrew.io/mc
 | Workflow | Minimum permissions |
 |---|---|
 | Morning matches for an existing profile | `matching:read` |
-| Tailor a résumé for a job | `resume:read`, `resume:write` (add `jobs:read` only if searching the catalog first) |
+| Tailor a résumé for a job | `jobs:read`, `resume:read`, `resume:write` |
 | Record a recruiter update | `applications:read`, `applications:write` (add `jobs:read` only if catalog lookup is needed) |
 | Weekly search report | `applications:read` |
 
@@ -20,7 +20,7 @@ Discover the permitted tools on the configured connection with `tools/list`. On 
 
 ## Tailor résumé for a job
 
-1. Call `get_job_gap_context({"job_id":"<job UUID>"})` first to read the Master Résumé (with stable `entry.id`/`bullet.id`), job posting/snapshot, 3-bucket `gap_report`, and existing tailored versions.
+1. Call `get_playbook({"name":"tailor"})`, `get_master_resume({})`, `get_job({"job_id":"<job UUID>"})`, and `list_tailored_resumes({"job_id":"<job UUID>"})` first to read the tailoring rubric, Master Résumé (with stable `entry.id`/`bullet.id`), full job posting, and existing tailored versions.
 2. Report matched, experience-supported (safe to promote into `skills`), and missing skills honestly — never fabricate skills, employers, dates, degrees, or metrics.
 3. Address recruiter doubts (stack, seniority, domain, logistics, concrete impact) in the top third, avoid AI-slop clichés, and keep action verbs faithful to each source bullet.
 4. Call `save_tailored_resume` with exact `source_entry_id` and `source_bullet_ids`, inspect returned Fact Gate `warnings` (`stripped_skills`, `invented_metrics`, `verb_drift`, `slop_phrases`), fix any drift, show every entry of `translated_names` (master → copy), save every later change (another language too) to the same copy with its `id`, keep each skill as the Master writes it, and return `links.review`, `links.export_pdf`, and `links.export_docx`. On request, run an adversarial hiring-manager audit (`keep / cut / rewrite` table + screen verdict) bounded strictly by Master facts.
