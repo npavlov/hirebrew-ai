@@ -11,7 +11,7 @@
     {
       "name": "hirebrew",
       "source": "./plugins/hirebrew",
-      "description": "Search Europe's digital jobs, get résumé matches and track applications from your AI."
+      "description": "Search Europe's digital jobs, get CV matches and track applications from your AI."
     }
   ]
 }

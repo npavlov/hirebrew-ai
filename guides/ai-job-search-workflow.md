@@ -37,7 +37,7 @@ flowchart LR
     B -->|Stretch or mismatch| X["Skip early"]
     B -->|Clear fit| C["3. Fact Gate Tailor<br/>save_tailored_resume"]
     C --> D["4. Human Review &amp; Apply<br/>You click Send"]
-    D --> E["5. Log &amp; Weekly Audit<br/>save_application · get_tracker_stats"]
+    D --> E["5. Log &amp; Weekly Audit<br/>add_application_event · get_tracker_stats"]
 ```
 
 > [!IMPORTANT]
@@ -86,7 +86,7 @@ For roles with an optional cover-letter box or a direct hiring-manager email, as
 As soon as you submit an application yourself, log it immediately so the posting text is archived before the employer closes the link:
 
 ```bash
-hirebrew tracker save --job <job-uuid> --phase applied
+hirebrew tracker event --job "$JOB_ID" --phase applied
 ```
 
 Every Friday, ask your assistant for a weekly funnel review (`get_tracker_stats` + `list_applications` with `stalled: true`) to see where applications are stalling and who needs a brief follow-up.

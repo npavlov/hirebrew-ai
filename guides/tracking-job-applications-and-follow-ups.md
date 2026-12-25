@@ -80,7 +80,7 @@ Hiring teams regularly take longer than they promise because of interviewer cale
 
 ```bash
 # Save a new application (archives the posting)
-hirebrew tracker save --job <job-uuid> --phase applied
+hirebrew tracker event --job "$JOB_ID" --phase applied
 
 # Track an external job found on a company site or referral
 hirebrew tracker save --title "Staff Engineer" --company "Acme" --url "https://acme.example/jobs/42" --source referral --phase applied
@@ -93,7 +93,10 @@ hirebrew tracker list --stalled
 hirebrew tracker stats --tz Europe/Berlin
 
 # Inspect archived posting and company prep facts before an interview
-hirebrew tracker show <application-uuid> --include posting --include prep
+hirebrew tracker show "$APPLICATION_ID" --include posting --include prep
+
+# Correct a mistaken entry by the timeline ID from show
+hirebrew tracker remove-event "$APPLICATION_ID" --event-id "$EVENT_ID"
 ```
 
 **From an MCP-connected AI assistant (Claude, ChatGPT, Cursor, Codex, Gemini CLI):**
