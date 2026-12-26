@@ -67,7 +67,7 @@ Official **MCP plugins, extensions, agent skills, CLI installers, and job-search
 
 ```mermaid
 flowchart LR
-    A["AI Assistant or Terminal<br/>Claude · ChatGPT · Cursor · VS Code<br/>Codex · Gemini · Windsurf · hirebrew CLI"] -->|"OAuth 2.1 + PKCE<br/>Streamable HTTP"| B["HireBrew MCP<br/>https://hirebrew.io/mcp<br/>18 scoped tools"]
+    A["AI Assistant or Terminal<br/>Claude · ChatGPT · Cursor · VS Code<br/>Codex · Gemini · Windsurf · hirebrew CLI"] -->|"OAuth 2.1 + PKCE<br/>Streamable HTTP"| B["HireBrew MCP<br/>https://hirebrew.io/mcp<br/>20 scoped tools"]
     B --> C["Live ATS Catalog<br/>&amp; UK/NL Visa Sponsors"]
     B --> D["Matches Semantic<br/>CV Matching"]
     B --> E["Fact Gate CV<br/>Builder &amp; PDF/DOCX"]
@@ -212,11 +212,19 @@ Open your assistant's custom MCP connector settings, add `https://hirebrew.io/mc
 Every command supports `--json` for scripting and pipes cleanly to `jq`.
 
 ```bash
+# Choose filters with the arrow keys; it prints the same search as a command
+hirebrew search
+
+# Look up a value, and complete flags and values with Tab (zsh, bash, fish, powershell)
+hirebrew filters berlin
+eval "$(hirebrew completion zsh)"
+
 # Search catalog jobs (pay in EUR/month)
 hirebrew search "backend engineer" --work-mode remote --skill go --min-pay 5500 --posted 7 --hide-applied
 hirebrew search "product manager" --where germany --level senior --filter visa_sponsorship=true --filter exclude_agencies=true
 
-# Inspect a single job posting in full
+# Read a job of the last list by its number, or by its ID
+hirebrew job 1
 hirebrew job <job-uuid>
 
 # Read your personalized "Matches"
@@ -312,15 +320,17 @@ Once connected to `https://hirebrew.io/mcp` (especially with the HireBrew skills
 
 ---
 
-## MCP tools (18)
+## MCP tools (20)
 
-HireBrew exposes 18 focused tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP access requires a HireBrew Pro plan (includes a free trial at [hirebrew.io/account/ai](https://hirebrew.io/account/ai)). Authenticated `tools/list` automatically shows only the tools granted by your OAuth scopes.
+HireBrew exposes 20 focused tools over Streamable HTTP (`https://hirebrew.io/mcp`). MCP access requires a HireBrew Pro plan (includes a free trial at [hirebrew.io/account/ai](https://hirebrew.io/account/ai)). Authenticated `tools/list` automatically shows only the tools granted by your OAuth scopes.
 
 ### Job Discovery, Matching & Playbooks
 
 | Tool | Scope | Purpose |
 |---|---|---|
 | `search_jobs` | `jobs:read` | Search active European, CIS, and remote digital jobs with structured filters (role, skills, places, work mode, EUR/month pay, visa sponsorship, time zone, seniority, agencies, `hide_applied`) |
+| `suggest_filters` | `jobs:read` | Turn a word into exact filter values (roles, skills, places, companies) with their number of jobs |
+| `count_jobs` | `jobs:read` | Count the jobs of a filter set, and of every other option of each filter, without reading them |
 | `get_job` | `jobs:read` | Read job details, share `job_url` and inspect `apply` for the preferred source or the reason it is unavailable |
 | `open_job_source` | `applications:write` | Record one visit and get the posting URL and Tracker ID. Pass the returned job ID, `apply.source_id` and a new `client_event_id` UUID. Reuse the UUID on retries. Opening a posting does not submit an application. |
 | `get_matches` | `matching:read` | Read your "Matches" job list ranked against your CV and search profile, with `hide_applied` filtering and exact `[from, to)` windows for reliable digests |
@@ -390,7 +400,7 @@ No. The web app at [hirebrew.io](https://hirebrew.io) gives you full access to j
 <details>
 <summary><strong>Does HireBrew work outside Europe?</strong></summary>
 
-HireBrew focuses on digital and tech roles across Europe, the CIS, and global/EMEA remote companies. Many listed remote roles accept candidates worldwide or across broad time-zone bands (`work_from`, `tz_min_offset`, `tz_max_offset`).
+HireBrew focuses on digital and tech roles across Europe, the CIS, and global/EMEA remote companies. Many listed remote roles accept candidates worldwide or from a whole region (`work_from`).
 </details>
 
 <details>

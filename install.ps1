@@ -89,7 +89,7 @@ try {
   Write-Host "Updates install automatically (or run 'hirebrew update' anytime)."
   Write-Host ""
   if ([Environment]::UserInteractive -and -not [Console]::IsInputRedirected -and -not $env:CI) {
-    $answer = Read-Host "Connect HireBrew to the AI apps on this computer now (hirebrew setup)? [Y/n]"
+    $answer = Read-Host "Connect HireBrew to the AI apps on this computer now? [Y/n]"
     if ($answer -eq '' -or $answer -match '^(?i)(y|yes)$') {
       & $target setup
       if ($LASTEXITCODE -ne 0) { Write-Host "Setup did not finish; run 'hirebrew setup' later." }

@@ -41,7 +41,7 @@ Use the job seeker's own HireBrew MCP connection. To connect an app, the person 
 
 | Request | Minimum permissions |
 |---|---|
-| Search and open jobs with `search_jobs` and `get_job` | `jobs:read` |
+| Search and open jobs with `search_jobs` and `get_job`; find filter values with `suggest_filters`, count with `count_jobs` | `jobs:read` |
 | Morning digest or shortlist (`matches`) | `matching:read`. Add `resume:read` for CV evidence. |
 | Audit or strengthen the Master CV (`cv_check`, `cv_interview`) | `resume:read` and, for `cv_check`, `matching:read`. Add `resume:write` only for confirmed changes. |
 | Tailor a CV for a job from another site (`tailor_external`) | `resume:read`, `resume:write` |
@@ -53,7 +53,7 @@ Use the job seeker's own HireBrew MCP connection. To connect an app, the person 
 | Any Tracker write, and `open_job_source` | `applications:write` |
 | Saved form answers | `application_facts:read` / `application_facts:write` for standard fields, `application_answers:read` / `application_answers:write` for custom questions |
 
-`tools/list` shows the tools this connection may use: 18 tools in total when every permission is granted. A tool that is absent usually means a permission that was not granted, so name the permission instead of trying another tool for the same thing. The four permissions for form answers are not part of the usual set; the person grants them separately.
+`tools/list` shows the tools this connection may use: 20 tools in total when every permission is granted. A tool that is absent usually means a permission that was not granted, so name the permission instead of trying another tool for the same thing. The four permissions for form answers are not part of the usual set; the person grants them separately.
 
 ## Common rules
 
@@ -86,17 +86,18 @@ Use `search_jobs` when the person names criteria. Every filter value is an array
 | "Only jobs that state pay" | add `salary_strict: ["true"]` |
 | "They must sponsor a visa" | `visa_sponsorship: ["true"]`; `company_visa_sponsor` looks at the UK and Dutch sponsor registers |
 | "Fresh ones" | `posted_within_days`, or `sort: ["newest"]` |
-| "No test tasks", "no agencies" | `no_test_task`, `exclude_agencies` |
+| "No agencies" | `exclude_agencies: ["true"]` |
 | "Only postings in English" | `posting_langs: ["en"]` |
 
 How to work:
 
 1. Turn the request into filters without a round of questions. Ask first only when the answer would change everything, such as the country they can work from.
 2. Start with the hard conditions (place, work mode, level) and one broad `q` or `roles`. Each extra filter also hides jobs that did not state the fact. Pay is the usual case: many good postings leave it out.
-3. Compare `applied_filter` in the answer with what you meant. An unknown profession code finds nothing instead of failing, so use `q` with the title when you are not sure of the code.
-4. No or few results: relax one filter at a time and say which. The usual order is freshness, then pay, then level, then neighbouring roles with `include_adjacent_roles: ["true"]`.
-5. Too many: narrow down, or show the first page and offer to go on. Read further pages while `has_more` is true.
-6. Present what helps to choose: title, company, place or remote scope, pay if stated, one fact from the posting, and the link `https://hirebrew.io/job/<id>` with the `id` from the result.
+3. Compare `applied_filter` in the answer with what you meant. An unknown profession or skill code finds nothing, and an unknown place is left out, so turn a word you are not sure of into a value with `suggest_filters` (`{"q":"berlin"}`): use the `ref` of an entry with `exact: true`.
+4. `count_jobs` takes the same filters and says how many jobs there are without reading them. Use it to compare filters.
+5. No or few results: relax one filter at a time and say which. The usual order is freshness, then pay, then level, then neighbouring roles with `include_adjacent_roles: ["true"]`.
+6. Too many: narrow down, or show the first page and offer to go on. Read further pages while `has_more` is true.
+7. Present what helps to choose: title, company, place or remote scope, pay if stated, one fact from the posting, and the link `https://hirebrew.io/job/<id>` with the `id` from the result.
 
 These are search results, not matches. Do not call them a fit for the person: nothing compared them with the CV. Jobs and companies the person has hidden on the site are already left out.
 

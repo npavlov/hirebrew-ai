@@ -21,7 +21,7 @@ The single biggest source of wasted applications in Europe is applying to jobs l
 
 Always separate **where the office is** from **where you can work from**:
 
-- On **[HireBrew](https://hirebrew.io)**, catalog filters distinguish `work_modes` (`remote`, `hybrid`, `onsite`), `work_from` (remote-eligibility region or country), `office_places`, and exact UTC bounds (`tz_min_offset` / `tz_max_offset` in minutes).
+- On **[HireBrew](https://hirebrew.io)**, catalog filters distinguish `work_modes` (`remote`, `hybrid`, `onsite`), `work_from` (remote-eligibility region or country), and `office_places`.
 - With the `hirebrew` CLI:
 
 ```bash

@@ -79,7 +79,7 @@ sha256_file() {
 offer_setup() {
   if [ -t 1 ] && (exec </dev/tty) 2>/dev/null; then
     say ""
-    printf 'Connect HireBrew to the AI apps on this computer now (hirebrew setup)? [Y/n] '
+    printf 'Connect HireBrew to the AI apps on this computer now? [Y/n] '
     answer=""
     read -r answer </dev/tty || answer="n"
     case "$answer" in
@@ -132,7 +132,9 @@ main() {
   fi
   mv -f "$tmpbin" "${INSTALL_DIR}/hirebrew"
 
-  say "Installed $("${INSTALL_DIR}/hirebrew" --version) to ${INSTALL_DIR}/hirebrew"
+  shown_dir="$INSTALL_DIR"
+  case "$INSTALL_DIR" in "$HOME"/*) shown_dir="~${INSTALL_DIR#"$HOME"}" ;; esac
+  say "Installed $("${INSTALL_DIR}/hirebrew" --version) to ${shown_dir}/hirebrew"
 
   case ":${PATH}:" in
     *":${INSTALL_DIR}:"*) ;;
